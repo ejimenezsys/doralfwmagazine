@@ -162,6 +162,44 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: opacity 0.28s ease;
+    }
+
+    .flyer-switcher {
+      margin-top: 12px;
+      padding: 4px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .flyer-tab {
+      appearance: none;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 8px;
+      background: transparent;
+      color: var(--beige);
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .flyer-tab:hover {
+      color: #ffffff;
+    }
+
+    .flyer-tab.is-active {
+      background: linear-gradient(135deg, #d8ad5e 0%, #c89643 100%);
+      color: #140d10;
+      box-shadow: 0 6px 18px rgba(212, 163, 115, 0.3);
     }
 
     .flyer-caption {
@@ -741,14 +779,31 @@
       <aside class="flyer-card">
         <div class="flyer-frame">
           <img
+            id="event-flyer-img"
             src="/revistas/edicion15_luiseth_materan.jpg"
-            onerror="this.onerror=null;this.src='https://agenciaprosperia.com/static/img/edicion15_luiseth_materan.jpg?v=15';"
-            alt="Portada oficial Presentación 15.ª Edición Doral FW Magazine con Luiseth Materán"
+            onerror="this.onerror=null;this.src='/flyers/edicion15_luiseth.jpg';"
+            alt="Portada oficial Presentación 15.ª Edición Doral FW Magazine con Luiseth Materán y Andrés Briseño"
           >
         </div>
+        <div class="flyer-switcher" role="tablist" aria-label="Portadas oficiales 15.ª Edición">
+          <button
+            type="button"
+            class="flyer-tab is-active"
+            role="tab"
+            aria-selected="true"
+            data-flyer-index="0"
+          >LUISETH MATERAN</button>
+          <button
+            type="button"
+            class="flyer-tab"
+            role="tab"
+            aria-selected="false"
+            data-flyer-index="1"
+          >ANDRES BRISENO</button>
+        </div>
         <div class="flyer-caption">
-          <span><strong>Luiseth Materán</strong> &amp; <strong>Nath Espina</strong></span>
-          <span>Dress Code: Blanco &amp; Beige</span>
+          <span><strong>Luiseth Materán</strong> · <strong>Andrés Briseño</strong> · <strong>Nath Espina</strong></span>
+          <span>Blanco &amp; Beige</span>
         </div>
       </aside>
 
@@ -758,7 +813,8 @@
         <p class="hero-copy">
           Te extendemos una cordial invitación a una noche especial de glamour, donde el arte,
           la moda y la exclusividad se unen en un solo escenario. Presentando a
-          <span class="guest-highlight">Luiseth Materán</span>, con la participación especial de
+          <span class="guest-highlight">Luiseth Materán</span> y
+          <span class="guest-highlight">Andrés Briseño</span>, con la participación especial de
           <span class="guest-highlight">Nath Espina</span>.
         </p>
 
@@ -1438,6 +1494,61 @@
           }
         }
       } catch {}
+
+      // Selector interactivo + rotación automática de portadas (Luiseth Materán / Andrés Briseño)
+      const FLYERS = [
+        {
+          src: '/revistas/edicion15_luiseth_materan.jpg',
+          fallback: '/flyers/edicion15_luiseth.jpg',
+          alt: 'Portada oficial Presentación 15.ª Edición Doral FW Magazine con Luiseth Materán'
+        },
+        {
+          src: '/revistas/edicion15_andres_briseno.jpg',
+          fallback: '/flyers/edicion15_andres.jpg',
+          alt: 'Portada oficial Presentación 15.ª Edición Doral FW Magazine con Andrés Briseño'
+        }
+      ];
+      const flyerImg = document.getElementById('event-flyer-img');
+      const flyerTabs = Array.from(document.querySelectorAll('.flyer-tab[data-flyer-index]'));
+      let activeFlyer = 0;
+      let autoPaused = false;
+
+      function setFlyer(idx, manual = false) {
+        if (!flyerImg || !FLYERS[idx]) return;
+        activeFlyer = idx;
+        if (manual) autoPaused = true;
+        const item = FLYERS[idx];
+        flyerImg.style.opacity = '0.35';
+        flyerImg.onerror = () => {
+          flyerImg.onerror = null;
+          flyerImg.src = item.fallback;
+        };
+        flyerImg.src = item.src;
+        flyerImg.alt = item.alt;
+        requestAnimationFrame(() => {
+          flyerImg.style.opacity = '1';
+        });
+        flyerTabs.forEach((btn, i) => {
+          const isCurrent = i === idx;
+          btn.classList.toggle('is-active', isCurrent);
+          btn.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+        });
+      }
+
+      flyerTabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.getAttribute('data-flyer-index') || '0', 10);
+          setFlyer(idx, true);
+        });
+      });
+
+      if (flyerImg && flyerTabs.length > 1) {
+        setInterval(() => {
+          if (!autoPaused && !document.hidden) {
+            setFlyer((activeFlyer + 1) % FLYERS.length, false);
+          }
+        }, 5000);
+      }
     })();
   </script>
 </body>
