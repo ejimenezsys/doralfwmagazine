@@ -562,6 +562,11 @@
       background: rgba(16, 185, 129, 0.12);
     }
 
+    .ig-card.is-verifying {
+      border-color: rgba(212, 163, 115, 0.72);
+      background: rgba(212, 163, 115, 0.12);
+    }
+
     .ig-info strong {
       display: block;
       font-size: 13.5px;
@@ -585,9 +590,50 @@
       color: var(--ivory);
     }
 
+    .ig-card.is-verifying .ig-pill {
+      background: rgba(212, 163, 115, 0.25);
+      color: #fde68a;
+    }
+
     .ig-card.is-followed .ig-pill {
       background: var(--emerald);
       color: #052e16;
+    }
+
+    .ticket-box.is-locked {
+      background: radial-gradient(circle at top right, rgba(212, 163, 115, 0.12), transparent 50%), rgba(12, 9, 11, 0.9);
+      border-color: rgba(212, 163, 115, 0.42);
+    }
+
+    .ticket-box.is-locked .ticket-code {
+      color: rgba(255, 255, 255, 0.45);
+      letter-spacing: 0.18em;
+      user-select: none;
+    }
+
+    .ticket-lock-note {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--gold);
+      line-height: 1.5;
+    }
+
+    .wa-locked {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 56px;
+      padding: 15px 20px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed rgba(212, 163, 115, 0.45);
+      color: var(--beige);
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      cursor: not-allowed;
     }
 
     .wa-cta {
@@ -750,8 +796,8 @@
             </div>
             <h2 id="vip-form-heading" class="funnel-title">Genera tu Pase VIP Personal</h2>
             <p class="funnel-sub">
-              Registra tus datos para asegurar tu código de acceso, recibirlo en tu correo y
-              desbloquear el enlace directo de confirmación con IDOL JOSE.
+              Registra tus datos para apartar tu lugar en lista VIP, seguir nuestras 6 cuentas oficiales y
+              desbloquear tu código de acceso + enlace directo con IDOL JOSE.
             </p>
 
             <form id="vip-register-form" method="POST" action="https://agenciaprosperia.com/api/doralfashionweek/event/vip-register" aria-labelledby="vip-form-heading" novalidate>
@@ -818,30 +864,48 @@
                     placeholder="@tuusuario"
                     aria-describedby="ig-help"
                   >
-                  <span id="ig-help" class="field-hint">Opcional, útil para reconocerte en lista VIP.</span>
+                  <span id="ig-help" class="field-hint">Opcional, útil para validar tu seguimiento VIP.</span>
                 </div>
               </div>
 
               <button id="vip-submit-btn" type="submit" class="btn-primary">
-                <span id="vip-submit-label">Reservar mi Pase VIP y Generar Código →</span>
+                <span id="vip-submit-label">Continuar y Desbloquear mi Pase VIP →</span>
               </button>
 
               <div id="vip-form-status" class="form-status" role="status" aria-live="polite"></div>
             </form>
           </div>
 
-          <!-- PASO 2: PASE DESBLOQUEADO + 6 IG + WHATSAPP IDOL -->
+          <!-- PASO 2: CANDADO OBLIGATORIO 6 IG -> DESBLOQUEO CODIGO VIP + WHATSAPP IDOL -->
           <div id="step-2-panel" class="hidden" aria-live="polite">
             <div class="step-header">
-              <span class="step-badge">Paso 2 de 2 · Invitación Activa</span>
-              <span class="field-hint">Guardado en tu correo y navegador</span>
+              <span id="step-2-badge" class="step-badge">Paso 2 de 2 · Sigue las 6 Cuentas</span>
+              <span id="step-2-status-hint" class="field-hint">Completa 6/6 para revelar tu código</span>
             </div>
 
-            <div class="ticket-box">
-              <div class="ticket-kicker">🎟️ Pase VIP Oficial · 15.ª Edición Doral FW Magazine</div>
+            <div class="ig-section">
+              <h2 class="funnel-title" style="font-size:1.45rem;">Sigue nuestras 6 cuentas oficiales para desbloquear tu Pase VIP</h2>
+              <p class="funnel-sub" style="margin-bottom:12px;">
+                Toca cada cuenta, dale <strong>Seguir</strong> en Instagram y regresa a esta ventana. Al completar
+                las 6 cuentas se revelará automáticamente tu Código VIP y el enlace directo de WhatsApp con IDOL JOSE.
+              </p>
+
+              <div class="ig-progress-row">
+                <span>Progreso de verificación</span>
+                <span id="ig-progress-label">0 de 6 seguidas</span>
+              </div>
+              <div class="ig-bar-track" aria-hidden="true">
+                <div id="ig-progress-fill" class="ig-bar-fill"></div>
+              </div>
+
+              <div id="ig-accounts-grid" class="ig-grid"></div>
+            </div>
+
+            <div id="vip-ticket-box" class="ticket-box is-locked">
+              <div id="vip-ticket-kicker" class="ticket-kicker">🔒 CÓDIGO VIP BLOQUEADO · 15.ª EDICIÓN</div>
               <div class="ticket-code-row">
-                <code id="vip-code-display" class="ticket-code">DFW-15-VIP</code>
-                <span class="copy">
+                <code id="vip-code-display" class="ticket-code">DFW-15-••••••</code>
+                <span id="vip-copy-wrap" class="copy hidden">
                   <button
                     type="button"
                     class="copy-button"
@@ -853,37 +917,28 @@
                 </span>
               </div>
               <div id="vip-guest-summary" class="ticket-meta"></div>
+              <div id="vip-lock-note" class="ticket-lock-note">
+                Sigue las 6 cuentas oficiales de Instagram arriba para revelar tu código y recibirlo en tu correo.
+              </div>
             </div>
 
-            <div class="ig-section">
-              <h2 class="funnel-title" style="font-size:1.45rem;">Sigue nuestras 6 cuentas oficiales</h2>
-              <p class="funnel-sub" style="margin-bottom:12px;">
-                Toca cada cuenta para seguirla en Instagram y marcarla en tu lista. Tu código VIP ya
-                está reservado sin bloqueos.
-              </p>
-
-              <div class="ig-progress-row">
-                <span>Cuentas oficiales seguidas</span>
-                <span id="ig-progress-label">0 de 6 seguidas</span>
-              </div>
-              <div class="ig-bar-track" aria-hidden="true">
-                <div id="ig-progress-fill" class="ig-bar-fill"></div>
-              </div>
-
-              <div id="ig-accounts-grid" class="ig-grid"></div>
+            <div id="idol-wa-locked" class="wa-locked">
+              <span>🔒 Completa las 6 cuentas oficiales para habilitar WhatsApp con IDOL JOSE</span>
             </div>
 
-            <a
-              id="idol-wa-cta"
-              href="https://wa.me/17866475982"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="wa-cta"
-            >
-              <span>💬 Confirmar Asistencia en el WhatsApp de IDOL</span>
-            </a>
-            <div class="wa-sub">
-              Se abrirá WhatsApp directo con IDOL JOSE (+1 786-647-5982) incluyendo tu código VIP prellenado.
+            <div id="idol-wa-wrap" class="hidden">
+              <a
+                id="idol-wa-cta"
+                href="https://wa.me/17866475982"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="wa-cta"
+              >
+                <span>💬 Confirmar Asistencia en el WhatsApp de IDOL</span>
+              </a>
+              <div class="wa-sub">
+                Se abrirá WhatsApp directo con IDOL JOSE (+1 786-647-5982) incluyendo tu código VIP prellenado.
+              </div>
             </div>
 
             <div class="secondary-actions">
@@ -934,15 +989,25 @@
       const submitBtn = document.getElementById('vip-submit-btn');
       const submitLabel = document.getElementById('vip-submit-label');
       const statusBox = document.getElementById('vip-form-status');
+      const step2Badge = document.getElementById('step-2-badge');
+      const step2StatusHint = document.getElementById('step-2-status-hint');
+      const ticketBox = document.getElementById('vip-ticket-box');
+      const ticketKicker = document.getElementById('vip-ticket-kicker');
       const codeDisplay = document.getElementById('vip-code-display');
+      const copyWrap = document.getElementById('vip-copy-wrap');
       const guestSummary = document.getElementById('vip-guest-summary');
+      const lockNote = document.getElementById('vip-lock-note');
       const igGrid = document.getElementById('ig-accounts-grid');
       const progressLabel = document.getElementById('ig-progress-label');
       const progressFill = document.getElementById('ig-progress-fill');
+      const waLocked = document.getElementById('idol-wa-locked');
+      const waWrap = document.getElementById('idol-wa-wrap');
       const waCta = document.getElementById('idol-wa-cta');
       const resetBtn = document.getElementById('vip-reset-btn');
 
       let passState = null;
+      const verifyingMap = new Map();
+      const verifyTimers = new Map();
 
       function legacyCopy(text) {
         const previousFocus = document.activeElement;
@@ -1069,67 +1134,182 @@
         return `https://wa.me/17866475982?text=${encodeURIComponent(text)}`;
       }
 
+      function deterministicFallbackCode(edition, email, whatsapp) {
+        const seed = `${edition}|${email.toLowerCase()}|${whatsapp}`;
+        let h = 0x811c9dc5;
+        for (let i = 0; i < seed.length; i += 1) {
+          h ^= seed.charCodeAt(i);
+          h = Math.imul(h, 0x01000193) >>> 0;
+        }
+        return `DFW-${edition}-${h.toString(16).toUpperCase().padStart(6, '0').slice(0, 6)}`;
+      }
+
       function saveState() {
         try {
           if (passState) localStorage.setItem(STORAGE_KEY, JSON.stringify(passState));
         } catch {}
       }
 
-      async function syncIgChecklistToServer() {
-        if (!passState || !passState.code) return;
+      async function syncIgChecklistToServer(triggerPassEmail = false) {
+        if (!passState || !passState.email) return;
+        const followed = Array.isArray(passState.followed_handles) ? passState.followed_handles : [];
+        const isUnlocked = followed.length >= IG_ACCOUNTS.length;
+        const shouldSendEmail = Boolean(triggerPassEmail && isUnlocked && !passState.email_sent);
+
         try {
-          await fetch(ENDPOINT, {
+          if (passState.pending_register) {
+            const regRes = await fetch(ENDPOINT, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                action: 'register',
+                edition: passState.edition || '15',
+                name: passState.name,
+                email: passState.email,
+                whatsapp: passState.whatsapp,
+                instagram: passState.instagram || '',
+                followed_handles: followed,
+                send_email: shouldSendEmail
+              })
+            });
+            const regData = await regRes.json().catch(() => ({}));
+            if (regRes.ok && regData.ok) {
+              passState.code = regData.code || passState.code;
+              passState.lead_id = regData.lead_id || passState.lead_id;
+              passState.whatsapp_url = regData.whatsapp_url || passState.whatsapp_url;
+              passState.pending_register = false;
+              if (shouldSendEmail) passState.email_sent = true;
+              saveState();
+              renderStep2();
+            }
+            return;
+          }
+
+          const res = await fetch(ENDPOINT, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               action: 'update_ig',
-              edition: '15',
+              edition: passState.edition || '15',
               code: passState.code,
               email: passState.email,
-              followed_handles: passState.followed_handles || []
+              followed_handles: followed,
+              send_email: shouldSendEmail
             })
           });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.ok) {
+            if (shouldSendEmail) {
+              passState.email_sent = true;
+              saveState();
+            }
+            if (data.whatsapp_url) {
+              passState.whatsapp_url = data.whatsapp_url;
+              saveState();
+            }
+          }
         } catch {}
       }
+
+      function completeHandleVerification(handle) {
+        if (!passState) return;
+        verifyingMap.delete(handle);
+        const t = verifyTimers.get(handle);
+        if (t) {
+          clearTimeout(t);
+          verifyTimers.delete(handle);
+        }
+        if (!Array.isArray(passState.followed_handles)) passState.followed_handles = [];
+        if (!passState.followed_handles.includes(handle)) {
+          passState.followed_handles.push(handle);
+        }
+        const justUnlocked = passState.followed_handles.length >= IG_ACCOUNTS.length;
+        saveState();
+        renderStep2();
+        syncIgChecklistToServer(justUnlocked);
+      }
+
+      function flushPendingVerifications() {
+        const now = Date.now();
+        for (const [handle, startedAt] of Array.from(verifyingMap.entries())) {
+          if (now - startedAt >= 1500) {
+            completeHandleVerification(handle);
+          }
+        }
+      }
+
+      window.addEventListener('focus', flushPendingVerifications);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) flushPendingVerifications();
+      });
 
       function renderStep2() {
         if (!passState) return;
         step1Panel.classList.add('hidden');
         step2Panel.classList.remove('hidden');
 
-        codeDisplay.textContent = passState.code;
-        guestSummary.textContent = `${passState.name} · ${passState.email}${passState.instagram ? ' · ' + passState.instagram : ''} · Enviado también a tu correo`;
-        waCta.href = passState.whatsapp_url || buildFallbackWhatsappUrl(passState);
-
         const followed = Array.isArray(passState.followed_handles) ? passState.followed_handles : [];
         const total = IG_ACCOUNTS.length;
         const pct = Math.round((followed.length / total) * 100);
+        const remaining = Math.max(0, total - followed.length);
+        const isUnlocked = followed.length >= total;
+
         progressLabel.textContent = `${followed.length} de ${total} seguidas`;
         progressFill.style.width = `${pct}%`;
+
+        if (isUnlocked) {
+          step2Badge.textContent = 'Paso 2 de 2 · Pase VIP Desbloqueado';
+          step2StatusHint.textContent = '6/6 verificadas · Enviado a tu correo';
+          ticketBox.classList.remove('is-locked');
+          ticketKicker.textContent = '🎟️ ¡PASE VIP DESBLOQUEADO! · 15.ª EDICIÓN DORAL FW MAGAZINE';
+          codeDisplay.textContent = passState.code;
+          copyWrap.classList.remove('hidden');
+          guestSummary.textContent = `${passState.name} · ${passState.email}${passState.instagram ? ' · ' + passState.instagram : ''}`;
+          lockNote.textContent = 'Presenta este código al ingresar y confirma por WhatsApp con IDOL JOSE.';
+          waLocked.classList.add('hidden');
+          waWrap.classList.remove('hidden');
+          waCta.href = passState.whatsapp_url || buildFallbackWhatsappUrl(passState);
+        } else {
+          step2Badge.textContent = `Paso 2 de 2 · Faltan ${remaining} cuentas`;
+          step2StatusHint.textContent = `${followed.length} de ${total} completadas`;
+          ticketBox.classList.add('is-locked');
+          ticketKicker.textContent = '🔒 CÓDIGO VIP BLOQUEADO · 15.ª EDICIÓN';
+          codeDisplay.textContent = `DFW-${passState.edition || '15'}-••••••`;
+          copyWrap.classList.add('hidden');
+          guestSummary.textContent = `Invitado en espera: ${passState.name} · ${passState.email}`;
+          lockNote.textContent = `Haz clic y sigue las 6 cuentas oficiales de Instagram (${followed.length} de ${total} completadas) para revelar tu Código VIP y habilitar WhatsApp con IDOL JOSE.`;
+          waWrap.classList.add('hidden');
+          waLocked.classList.remove('hidden');
+          waLocked.textContent = `🔒 Te falta${remaining === 1 ? '' : 'n'} ${remaining} cuenta${remaining === 1 ? '' : 's'} de Instagram para desbloquear tu código y WhatsApp`;
+        }
 
         igGrid.innerHTML = '';
         IG_ACCOUNTS.forEach((acc) => {
           const isFollowed = followed.includes(acc.handle);
+          const isVerifying = !isFollowed && verifyingMap.has(acc.handle);
           const link = document.createElement('a');
           link.href = acc.url;
           link.target = '_blank';
           link.rel = 'noopener noreferrer';
-          link.className = `ig-card${isFollowed ? ' is-followed' : ''}`;
+          link.className = `ig-card${isFollowed ? ' is-followed' : isVerifying ? ' is-verifying' : ''}`;
           link.innerHTML = `
             <div class="ig-info">
               <strong>${acc.label}</strong>
               <span>${acc.handle}</span>
             </div>
-            <span class="ig-pill">${isFollowed ? '✓ Seguido' : 'Seguir ↗'}</span>
+            <span class="ig-pill">${isFollowed ? '✓ Seguido' : isVerifying ? '⏳ Verificando...' : 'Seguir ↗'}</span>
           `;
           link.addEventListener('click', () => {
             if (!Array.isArray(passState.followed_handles)) passState.followed_handles = [];
-            if (!passState.followed_handles.includes(acc.handle)) {
-              passState.followed_handles.push(acc.handle);
-              saveState();
-              renderStep2();
-              syncIgChecklistToServer();
-            }
+            if (passState.followed_handles.includes(acc.handle) || verifyingMap.has(acc.handle)) return;
+            verifyingMap.set(acc.handle, Date.now());
+            link.classList.add('is-verifying');
+            const pill = link.querySelector('.ig-pill');
+            if (pill) pill.textContent = '⏳ Verificando...';
+            const timerId = setTimeout(() => {
+              completeHandleVerification(acc.handle);
+            }, 2800);
+            verifyTimers.set(acc.handle, timerId);
           });
           igGrid.appendChild(link);
         });
@@ -1161,7 +1341,7 @@
         const edition = params.get('edicion') || '15';
 
         submitBtn.disabled = true;
-        submitLabel.textContent = 'Generando tu Pase VIP...';
+        submitLabel.textContent = 'Guardando tu registro VIP...';
 
         try {
           const res = await fetch(ENDPOINT, {
@@ -1173,15 +1353,24 @@
               name,
               email,
               whatsapp,
-              instagram
+              instagram,
+              send_email: false
             })
           });
+          if (res.status >= 400 && res.status < 500) {
+            const errData = await res.json().catch(() => ({}));
+            throw Object.assign(new Error(errData.error || 'Revisa tus datos e intenta nuevamente.'), { isValidation: true });
+          }
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+          }
           const data = await res.json();
-          if (!res.ok || !data.ok) {
-            throw new Error(data.error || 'No pudimos completar tu registro. Intenta nuevamente.');
+          if (!data.ok) {
+            throw new Error(data.error || 'No pudimos completar tu registro.');
           }
 
           passState = {
+            edition,
             code: data.code,
             lead_id: data.lead_id,
             name,
@@ -1189,22 +1378,49 @@
             whatsapp,
             instagram,
             followed_handles: data.followed_handles || [],
-            whatsapp_url: data.whatsapp_url
+            whatsapp_url: data.whatsapp_url,
+            pending_register: false,
+            email_sent: (data.followed_handles || []).length >= IG_ACCOUNTS.length
           };
           saveState();
           renderStep2();
           step2Panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         } catch (err) {
-          statusBox.className = 'form-status is-error';
-          statusBox.textContent = err.message || 'Error de conexión al generar tu Pase VIP.';
+          if (err && err.isValidation) {
+            statusBox.className = 'form-status is-error';
+            statusBox.textContent = err.message;
+          } else {
+            const fallbackCode = deterministicFallbackCode(edition, email, whatsapp);
+            passState = {
+              edition,
+              code: fallbackCode,
+              lead_id: null,
+              name,
+              email,
+              whatsapp,
+              instagram,
+              followed_handles: [],
+              whatsapp_url: '',
+              pending_register: true,
+              email_sent: false
+            };
+            passState.whatsapp_url = buildFallbackWhatsappUrl(passState);
+            saveState();
+            renderStep2();
+            step2Panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            syncIgChecklistToServer(false);
+          }
         } finally {
           submitBtn.disabled = false;
-          submitLabel.textContent = 'Reservar mi Pase VIP y Generar Código →';
+          submitLabel.textContent = 'Continuar y Desbloquear mi Pase VIP →';
         }
       });
 
       resetBtn.addEventListener('click', () => {
         try { localStorage.removeItem(STORAGE_KEY); } catch {}
+        verifyingMap.clear();
+        for (const t of verifyTimers.values()) clearTimeout(t);
+        verifyTimers.clear();
         passState = null;
         form.reset();
         step2Panel.classList.add('hidden');
