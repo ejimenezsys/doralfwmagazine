@@ -75,14 +75,19 @@
     setTimeout(revealAll, 900);
     setTimeout(revealAll, 2200);
 
-    if (!document.getElementById("dfw-ed15-magazine-cta")) {
-      var banner = document.createElement("a");
-      banner.id = "dfw-ed15-magazine-cta";
-      banner.href = "/event/?edicion=15";
-      banner.innerHTML = '<span>✨ Presentación <strong>15.ª Edición</strong> (Luiseth Materán · 4 Dic)</span><span style="background:#f3c4d3;color:#140d11;padding:4px 10px;border-radius:999px;font-weight:800;font-size:11px;letter-spacing:.08em;">REGISTRO VIP →</span>';
-      banner.style.cssText = "position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:9999;display:inline-flex;align-items:center;gap:12px;padding:10px 16px;border-radius:999px;background:rgba(16,12,15,0.92);backdrop-filter:blur(14px);border:1px solid rgba(212,163,115,0.55);color:#fff7f2;font-size:12px;text-decoration:none;box-shadow:0 18px 40px rgba(0,0,0,0.55);max-width:calc(100vw - 24px);white-space:nowrap;";
-      document.body.appendChild(banner);
-    }
+    var ensureBanner = function () {
+      if (!document.getElementById("dfw-ed15-magazine-cta")) {
+        var banner = document.createElement("a");
+        banner.id = "dfw-ed15-magazine-cta";
+        banner.href = "/event/?edicion=15";
+        banner.innerHTML = '<span>✨ Presentación <strong>15.ª Edición</strong> (Luiseth Materán · 4 Dic)</span><span style="background:#f3c4d3;color:#140d11;padding:4px 10px;border-radius:999px;font-weight:800;font-size:11px;letter-spacing:.08em;">REGISTRO VIP →</span>';
+        banner.style.cssText = "position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:2147483000;display:inline-flex;align-items:center;gap:12px;padding:10px 16px;border-radius:999px;background:rgba(16,12,15,0.94);backdrop-filter:blur(14px);border:1px solid rgba(212,163,115,0.55);color:#fff7f2;font-size:12px;text-decoration:none;box-shadow:0 18px 40px rgba(0,0,0,0.55);max-width:calc(100vw - 24px);white-space:nowrap;";
+        document.documentElement.appendChild(banner);
+      }
+    };
+    ensureBanner();
+    setTimeout(ensureBanner, 1500);
+    setTimeout(ensureBanner, 3200);
   });
 
   document.addEventListener("click", function (ev) {
