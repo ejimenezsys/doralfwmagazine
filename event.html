@@ -1279,7 +1279,7 @@
                 whatsapp: passState.whatsapp,
                 instagram: passState.instagram || '',
                 followed_handles: followed,
-                consent_idol_prosper: Boolean(passState.consent_idol_prosper !== false),
+                consent_idol_prosper: passState.consent_idol_prosper === true,
                 consent_date: passState.consent_date || new Date().toISOString(),
                 send_email: shouldSendEmail
               })
