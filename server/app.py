@@ -21,7 +21,7 @@ from typing import Any, Dict, List, Optional
 
 import fitz
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Query, Request
-from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 from PIL import Image
 
 APP_DIR = Path(__file__).resolve().parent.parent
@@ -1463,6 +1463,86 @@ async def dfw_stripe_webhook(request: Request):
                 conn.commit()
 
     return {"received": True, "type": etype}
+
+
+_MAGAZINE_REDIRECT_MAP: Dict[str, str] = {
+    "5": "ed05",
+    "6": "ed06",
+    "7": "ed07",
+    "8": "ed08",
+    "9": "ed09",
+    "10": "ed10",
+    "11": "ed11",
+    "12": "ed12",
+    "13": "ed13",
+    "14": "ed14-sthefany",
+    "15": "ed15-luiseth",
+}
+
+
+@app.post("/api/dfw-magazine/contact")
+async def dfw_contact_submit(request: Request, background_tasks: BackgroundTasks):
+    try:
+        data = await request.json()
+        if not isinstance(data, dict):
+            data = {}
+    except Exception:
+        data = {}
+
+    ip = _client_ip(request)
+    if _rate_limited(ip, "dfw-contact", max_hits=10, window_sec=600):
+        return _json({"ok": False, "error": "Demasiados mensajes. Intenta en unos minutos."}, status_code=429, request=request)
+
+    full_name = str(data.get("full_name") or "").strip()[:120]
+    email = _normalize_email(str(data.get("email") or ""))
+    phone = str(data.get("phone") or "").strip()[:40]
+    topic = str(data.get("topic") or "general").strip().lower()[:40]
+    message = str(data.get("message") or "").strip()[:2000]
+
+    if not full_name or not email or "@" not in email or not message:
+        return _json({"ok": False, "error": "Completa nombre, correo válido y mensaje."}, status_code=400, request=request)
+
+    clean_topic = "".join(c if c.isalnum() or c in "-_" else "-" for c in topic) or "general"
+    _sync_ghl_async(
+        email,
+        full_name,
+        ["sitio-doralfwmagazine", "form-dfw-magazine-contacto", f"tema-{clean_topic}"],
+    )
+
+    desk_email = _cfg("DFW_SMTP_USER", "info@doralfwmagazine.com") or "info@doralfwmagazine.com"
+    subj = f"[DFW Magazine Contact] {full_name} ({clean_topic})"
+    plain = f"Name: {full_name}\nEmail: {email}\nPhone: {phone or 'N/A'}\nTopic: {clean_topic}\n\nMessage:\n{message}"
+    html = (
+        f"<h3>Nuevo mensaje desde doralfwmagazine.com/contact</h3>"
+        f"<p><strong>Nombre:</strong> {full_name}<br>"
+        f"<strong>Email:</strong> {email}<br>"
+        f"<strong>Teléfono:</strong> {phone or 'N/A'}<br>"
+        f"<strong>Tema:</strong> {clean_topic}</p>"
+        f"<p><strong>Mensaje:</strong><br>{message.replace(chr(10), '<br>')}</p>"
+    )
+    background_tasks.add_task(_send_dfw_email, desk_email, subj, plain, html)
+    return _json({"ok": True}, request=request)
+
+
+@app.api_route("/magazine", methods=["GET", "HEAD"])
+@app.api_route("/magazine/", methods=["GET", "HEAD"])
+async def redirect_magazine_root():
+    return RedirectResponse(url="/#editions", status_code=302)
+
+
+@app.api_route("/magazine/{num}", methods=["GET", "HEAD"])
+@app.api_route("/magazine/{num}/", methods=["GET", "HEAD"])
+async def redirect_magazine_issue(num: str):
+    slug = _MAGAZINE_REDIRECT_MAP.get((num or "").strip())
+    if slug:
+        return RedirectResponse(url=f"/reader/?ed={slug}", status_code=302)
+    return RedirectResponse(url="/#editions", status_code=302)
+
+
+@app.api_route("/cookies", methods=["GET", "HEAD"])
+@app.api_route("/cookies/", methods=["GET", "HEAD"])
+async def redirect_cookies_privacy():
+    return RedirectResponse(url="/privacy/", status_code=302)
 
 
 @app.api_route("/{full_path:path}", methods=["GET", "HEAD"])

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact | Editorial &amp; Subscriber Desk | Doral Fashion Week Magazine</title>
+  <meta name="description" content="Contact Doral Fashion Week Magazine for annual digital subscriptions, editorial features, advertising, and press inquiries." />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/library/library.css?v=20261208" />
+</head>
+<body>
+  <header class="dfw-topbar">
+    <div class="dfw-topbar-inner">
+      <a class="dfw-brand" href="/">
+        <img src="/logo/doralfashionweekmagazinelogo.png" alt="Doral Fashion Week Magazine" class="dfw-logo" />
+        <span class="dfw-brand-sub">EDITORIAL DESK</span>
+      </a>
+      <nav class="dfw-nav">
+        <a href="/" class="dfw-nav-link" data-t="navHome">Home</a>
+        <a href="/#editions" class="dfw-nav-link" data-t="navEditions">Editions</a>
+        <a href="/participate/" class="dfw-nav-link" data-t="navParticipate">Participate</a>
+        <button type="button" id="langBtn" class="dfw-pill-btn">ESPAÑOL · ES</button>
+        <a href="/login/" class="dfw-outline-btn" data-t="navLogin">Member Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="dfw-main">
+    <section class="dfw-hero" style="margin-bottom:36px;">
+      <div class="dfw-hero-badge" data-t="badge">DORAL, FLORIDA · EDITORIAL &amp; SUBSCRIBER SUPPORT</div>
+      <h1 class="dfw-hero-title" data-t="title">Contact <span>Our Desk</span></h1>
+      <p class="dfw-hero-sub" data-t="sub">
+        Reach out for annual digital pass support, editorial features, advertising rates, or press inquiries.
+      </p>
+    </section>
+
+    <section class="dfw-contact-grid">
+      <div class="dfw-contact-box" style="display:flex;flex-direction:column;gap:16px;">
+        <span class="dfw-role-tag" data-t="directTag">DIRECT CHANNELS</span>
+        <h2 class="dfw-role-title" data-t="deskTitle">Doral FW Magazine HQ</h2>
+        <p style="margin:0;color:#d6d0c4;font-size:14px;line-height:1.6;">
+          <strong>Address:</strong> 4805 NW 79th Ave #3, Doral, FL 33166<br />
+          <strong>Email:</strong> <a href="mailto:info@doralfwmagazine.com" style="color:#f2d479;">info@doralfwmagazine.com</a><br />
+          <strong>WhatsApp:</strong> <a href="https://wa.me/17866475982" target="_blank" rel="noopener noreferrer" style="color:#f2d479;">+1 786-647-5982</a>
+        </p>
+        <a href="https://wa.me/17866475982?text=Hola%20Doral%20FW%20Magazine%2C%20tengo%20una%20consulta." target="_blank" rel="noopener noreferrer" class="dfw-gold-btn" style="text-align:center;text-decoration:none;" data-t="waBtn">
+          Chat on WhatsApp →
+        </a>
+        <a href="/" class="dfw-outline-btn" style="text-align:center;" data-t="subCta">
+          Annual Digital Pass — $55/Year →
+        </a>
+        <a href="/login/" class="dfw-outline-btn" style="text-align:center;" data-t="loginCta">
+          Subscriber Portal →
+        </a>
+      </div>
+
+      <div class="dfw-contact-box">
+        <span class="dfw-role-tag" data-t="formTag">SEND A MESSAGE</span>
+        <h2 class="dfw-role-title" style="margin:8px 0 16px;" data-t="formTitle">Editorial &amp; Subscription Inquiry</h2>
+        <div id="contactMsg" class="dfw-toast hidden"></div>
+        <form id="contactForm" style="display:grid;gap:12px;">
+          <input type="text" id="cName" class="dfw-input" required placeholder="Full Name" data-ph="phName" />
+          <input type="email" id="cEmail" class="dfw-input" required placeholder="Email Address" data-ph="phEmail" />
+          <input type="tel" id="cPhone" class="dfw-input" placeholder="Phone / WhatsApp (optional)" data-ph="phPhone" />
+          <select id="cTopic" class="dfw-input">
+            <option value="subscription">Annual Digital Subscription ($55/yr)</option>
+            <option value="editorial">Model / Designer Editorial Feature</option>
+            <option value="advertising">Brand Advertising &amp; Sponsorships</option>
+            <option value="press">Press &amp; Media</option>
+          </select>
+          <textarea id="cMsg" class="dfw-textarea" required placeholder="How can we help you?" data-ph="phMsg"></textarea>
+          <button type="submit" id="cSubmit" class="dfw-gold-btn" data-t="sendBtn">Send Message →</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dfw-footer">
+    <div class="dfw-footer-inner">
+      <span>© 2026 Doral Fashion Week Magazine · Doral, Florida</span>
+      <div class="dfw-footer-links">
+        <a href="/" data-t="navHome">Home</a>
+        <a href="/participate/" data-t="navParticipate">Participate</a>
+        <a href="/terms/" data-t="terms">Terms</a>
+        <a href="/privacy/" data-t="privacy">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    var LANG_KEY = "dfw_lang";
+    var lang = "en";
+    try {
+      var qs = new URLSearchParams(window.location.search).get("lang");
+      if (qs === "es" || qs === "en") lang = qs;
+      else if (localStorage.getItem(LANG_KEY) === "es") lang = "es";
+    } catch (e) {}
+
+    var COPY = {
+      en: {
+        navHome: "Home", navEditions: "Editions", navParticipate: "Participate", navLogin: "Member Login", langBtn: "ESPAÑOL · ES",
+        badge: "DORAL, FLORIDA · EDITORIAL & SUBSCRIBER SUPPORT",
+        title: 'Contact <span>Our Desk</span>',
+        sub: "Reach out for annual digital pass support, editorial features, advertising rates, or press inquiries.",
+        directTag: "DIRECT CHANNELS", deskTitle: "Doral FW Magazine HQ",
+        waBtn: "Chat on WhatsApp →", subCta: "Annual Digital Pass — $55/Year →", loginCta: "Subscriber Portal →",
+        formTag: "SEND A MESSAGE", formTitle: "Editorial & Subscription Inquiry", sendBtn: "Send Message →",
+        phName: "Full Name", phEmail: "Email Address", phPhone: "Phone / WhatsApp (optional)", phMsg: "How can we help you?",
+        okMsg: "Message received! Our Doral editorial team will reply shortly.",
+        errMsg: "Unable to send right now. Please message us on WhatsApp or email info@doralfwmagazine.com.",
+        terms: "Terms", privacy: "Privacy"
+      },
+      es: {
+        navHome: "Inicio", navEditions: "Ediciones", navParticipate: "Participar", navLogin: "Iniciar Sesión", langBtn: "ENGLISH · EN",
+        badge: "DORAL, FLORIDA · SOPORTE EDITORIAL Y SUSCRIPTORES",
+        title: 'Contacta <span>Nuestra Mesa Editorial</span>',
+        sub: "Escríbenos para soporte con tu pase anual digital, reportajes editoriales, pauta publicitaria o prensa.",
+        directTag: "CANALES DIRECTOS", deskTitle: "Sede Doral FW Magazine",
+        waBtn: "Escribir por WhatsApp →", subCta: "Pase Digital Anual — $55/Año →", loginCta: "Portal de Suscriptores →",
+        formTag: "ENVIAR MENSAJE", formTitle: "Consulta Editorial o de Suscripción", sendBtn: "Enviar Mensaje →",
+        phName: "Nombre Completo", phEmail: "Correo Electrónico", phPhone: "Teléfono / WhatsApp (opcional)", phMsg: "¿En qué podemos ayudarte?",
+        okMsg: "¡Mensaje recibido! Nuestro equipo editorial en Doral te responderá pronto.",
+        errMsg: "No se pudo enviar ahora. Escríbenos directo por WhatsApp o a info@doralfwmagazine.com.",
+        terms: "Términos", privacy: "Privacidad"
+      }
+    };
+
+    function apply() {
+      document.documentElement.setAttribute("lang", lang);
+      document.querySelectorAll("[data-t]").forEach(function (el) {
+        var k = el.getAttribute("data-t");
+        var v = COPY[lang][k];
+        if (!v) return;
+        if (k === "title") el.innerHTML = v;
+        else el.textContent = v;
+      });
+      document.querySelectorAll("[data-ph]").forEach(function (el) {
+        var v = COPY[lang][el.getAttribute("data-ph")];
+        if (v) el.setAttribute("placeholder", v);
+      });
+      document.getElementById("langBtn").textContent = COPY[lang].langBtn;
+    }
+
+    document.getElementById("langBtn").addEventListener("click", function () {
+      lang = lang === "en" ? "es" : "en";
+      try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+      apply();
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var btn = document.getElementById("cSubmit");
+      var box = document.getElementById("contactMsg");
+      btn.disabled = true;
+      fetch("/api/dfw-magazine/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          full_name: document.getElementById("cName").value.trim(),
+          email: document.getElementById("cEmail").value.trim(),
+          phone: document.getElementById("cPhone").value.trim(),
+          topic: document.getElementById("cTopic").value,
+          message: document.getElementById("cMsg").value.trim()
+        })
+      })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          box.className = "dfw-toast" + (res.ok ? "" : " error");
+          box.textContent = res.ok ? COPY[lang].okMsg : ((res.d && res.d.error) || COPY[lang].errMsg);
+          box.classList.remove("hidden");
+          if (res.ok) document.getElementById("contactForm").reset();
+        })
+        .catch(function () {
+          box.className = "dfw-toast error";
+          box.textContent = COPY[lang].errMsg;
+          box.classList.remove("hidden");
+        })
+        .finally(function () { btn.disabled = false; });
+    });
+
+    apply();
+  })();
+  </script>
+</body>
+</html>
