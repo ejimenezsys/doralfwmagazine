@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" sizes="64x64" href="/favicon-fw.png?v=20261208" />
   <link rel="icon" href="/favicon.ico?v=20261208" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261208" />
-  <link rel="stylesheet" href="/library/library.css?v=20261208" />
+  <link rel="stylesheet" href="/library/library.css?v=20261208b" />
 </head>
 <body>
   <header class="dfw-topbar">
@@ -65,31 +65,62 @@
 
       <div id="memberBanner" class="dfw-member-banner hidden"></div>
 
-      <div class="dfw-pricing-card" id="pricingCard">
-        <div class="dfw-pricing-left">
-          <div class="dfw-plan-tag" data-i18n="planTag">ANNUAL MEMBERSHIP</div>
-          <div class="dfw-price-row">
-            <span class="dfw-price">$55</span>
-            <span class="dfw-period" data-i18n="pricePeriod">USD / YEAR</span>
+      <div class="dfw-tiers-wrap" id="pricingCard">
+        <div class="dfw-tiers-grid">
+          <!-- Tier 1: Digital Only $55/yr -->
+          <div class="dfw-tier">
+            <div class="dfw-tier-head">
+              <div class="dfw-plan-tag" data-i18n="digitalTag">DIGITAL ONLY</div>
+            </div>
+            <h2 class="dfw-tier-name" data-i18n="digitalName">Digital Annual Pass</h2>
+            <div class="dfw-price-row">
+              <span class="dfw-price">$55</span>
+              <span class="dfw-period" data-i18n="pricePeriod">USD / YEAR</span>
+            </div>
+            <ul class="dfw-perks">
+              <li data-i18n="perk1">✓ Full HD online flipbook reading across all 13 digital issues (Ed. 5–15)</li>
+              <li data-i18n="perk2">✓ Desktop double-page spread &amp; mobile full-screen reader</li>
+              <li data-i18n="perk3">✓ New digital releases during your 12-month subscription</li>
+              <li data-i18n="perk4">✓ Cancel renewal anytime via official Stripe Billing Portal</li>
+            </ul>
+            <div class="dfw-tier-cta">
+              <button type="button" id="subscribeDigitalBtn" class="dfw-outline-btn" style="width:100%;padding:14px 18px;border-color:var(--gold);color:var(--gold-bright);" data-i18n="subscribeDigitalBtn">
+                Subscribe Digital — $55 / Year →
+              </button>
+            </div>
           </div>
-          <ul class="dfw-perks">
-            <li data-i18n="perk1">✓ Full HD online flipbook reading across all 13 digital issues (Ed. 5–15)</li>
-            <li data-i18n="perk2">✓ Includes dual collector covers (Ed. 14 &amp; Ed. 15) + new releases for 12 months</li>
-            <li data-i18n="perk3">✓ Instant desktop spread view &amp; mobile full-screen reader with your login</li>
-            <li data-i18n="perk4">✓ Cancel renewal anytime via official Stripe Billing Portal</li>
-          </ul>
+
+          <!-- Tier 2: Annual VIP Membership $99/yr -->
+          <div class="dfw-tier vip">
+            <div class="dfw-tier-head">
+              <div class="dfw-plan-tag" data-i18n="vipTag">FULL VIP EXPERIENCE</div>
+              <span class="dfw-vip-badge" data-i18n="vipBadge">BEST VALUE · VIP</span>
+            </div>
+            <h2 class="dfw-tier-name" data-i18n="vipName">Annual VIP Membership</h2>
+            <div class="dfw-price-row">
+              <span class="dfw-price">$99</span>
+              <span class="dfw-period" data-i18n="pricePeriod">USD / YEAR</span>
+            </div>
+            <ul class="dfw-perks">
+              <li data-i18n="vipPerk1">✓ VIP Event Access (12 Months): Guaranteed entry to official launches, red carpets &amp; exclusive gatherings</li>
+              <li data-i18n="vipPerk2">✓ 1 Print Collector Edition Included: Free physical copy of the issue active when you join</li>
+              <li data-i18n="vipPerk3">✓ Full 1-Year Digital Subscription: Online interactive access to every edition on any device</li>
+              <li data-i18n="vipPerk4">✓ Sociocultural &amp; Industry Panels: Preferential invites to talks, press &amp; business events</li>
+              <li data-i18n="vipPerk5">✓ 50% OFF First Editorial Publication: 50% discount on your first feature spread or ad package within the year</li>
+              <li data-i18n="vipPerk6">✓ 30% OFF Monthly Print Magazine: Preferential VIP pricing on home print delivery ($38.50/mo vs $55/mo)</li>
+            </ul>
+            <div class="dfw-tier-cta">
+              <button type="button" id="subscribeVipBtn" class="dfw-gold-btn" data-i18n="subscribeVipBtn">
+                Join Annual VIP — $99 / Year →
+              </button>
+            </div>
+          </div>
         </div>
-        <div class="dfw-pricing-right">
+
+        <div class="dfw-email-bar">
           <input type="email" id="checkoutEmail" class="dfw-input" placeholder="Your email (optional)" data-i18n-ph="emailPh" />
-          <button type="button" id="subscribeBtn" class="dfw-gold-btn" data-i18n="subscribeBtn">
-            Subscribe Now — $55 / Year →
-          </button>
-          <p class="dfw-checkout-note" data-i18n="checkoutNote">
-            Secured by Stripe. Immediate vault activation upon payment confirmation.
-          </p>
-          <a href="/login/" class="dfw-already-link" id="alreadyMemberLink" data-i18n="alreadyLink">
-            Already subscribed? Sign in to read →
-          </a>
+          <span class="dfw-checkout-note" data-i18n="checkoutNote">Secured by Stripe. Immediate vault activation upon payment confirmation.</span>
+          <a href="/login/" class="dfw-already-link" id="alreadyMemberLink" data-i18n="alreadyLink">Already subscribed? Sign in to read →</a>
         </div>
       </div>
     </section>
@@ -108,6 +139,39 @@
         <div class="dfw-loading" data-i18n="loadingText">Loading official editions catalog...</div>
       </div>
     </section>
+
+    <!-- Monthly Print Magazine Interest Waitlist -->
+    <section class="dfw-print-section" id="print-magazine">
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <span class="dfw-role-tag" data-i18n="printBadge">MONTHLY PRINT SUBSCRIPTION · WAITLIST OPEN</span>
+        <h2 class="dfw-h2" data-i18n="printTitle">Monthly Print Magazine Delivery</h2>
+        <div class="dfw-hero-badge" style="align-self:flex-start;margin:0;" data-i18n="printPricePill">$55 USD / Month + Shipping · 30% OFF for VIP Members</div>
+        <p style="margin:0;color:var(--muted);font-size:15px;line-height:1.6;" data-i18n="printSub">
+          Want the physical collector magazine delivered every month? Join our priority print waitlist below. VIP Annual Members automatically qualify for 30% OFF ($38.50/mo + shipping).
+        </p>
+      </div>
+      <div>
+        <div id="printWaitlistMsg" class="dfw-toast hidden"></div>
+        <form id="printWaitlistForm" class="dfw-print-form">
+          <div class="dfw-print-row">
+            <input type="text" id="pwName" class="dfw-input" required placeholder="Full Name" data-i18n-ph="pwNamePh" />
+            <input type="email" id="pwEmail" class="dfw-input" required placeholder="Email Address" data-i18n-ph="pwEmailPh" />
+          </div>
+          <div class="dfw-print-row">
+            <input type="tel" id="pwPhone" class="dfw-input" placeholder="WhatsApp / Phone" data-i18n-ph="pwPhonePh" />
+            <input type="text" id="pwCity" class="dfw-input" placeholder="City / State / Country" data-i18n-ph="pwCityPh" />
+          </div>
+          <input type="text" id="pwNotes" class="dfw-input" placeholder="Preferred starting issue or shipping notes (optional)" data-i18n-ph="pwNotesPh" />
+          <label class="dfw-check-row">
+            <input type="checkbox" id="pwIsVip" />
+            <span data-i18n="pwVipCheck">I am joining / already have the $99 Annual VIP Membership (apply 30% OFF VIP rate)</span>
+          </label>
+          <button type="submit" id="pwSubmitBtn" class="dfw-gold-btn" data-i18n="pwSubmitBtn">
+            Reserve My Place on Print Waitlist →
+          </button>
+        </form>
+      </div>
+    </section>
   </main>
 
   <footer class="dfw-footer">
@@ -123,6 +187,6 @@
     </div>
   </footer>
 
-  <script defer src="/library/library.js?v=20261208"></script>
+  <script defer src="/library/library.js?v=20261208b"></script>
 </body>
 </html>

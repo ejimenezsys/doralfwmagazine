@@ -434,6 +434,20 @@ def _init_db() -> None:
             )
             """
         )
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS dfw_print_waitlist (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                full_name TEXT NOT NULL,
+                email TEXT NOT NULL,
+                phone TEXT DEFAULT '',
+                city TEXT DEFAULT '',
+                is_vip INTEGER DEFAULT 0,
+                notes TEXT DEFAULT '',
+                created_at INTEGER NOT NULL
+            )
+            """
+        )
         conn.commit()
 
 
@@ -773,6 +787,7 @@ def _activate_subscriber_record(
     subscription_id: str = "",
     period_end: int = 0,
     send_email: bool = False,
+    plan_tag: str = "digital_55",
 ) -> sqlite3.Row:
     clean_em = _normalize_email(email)
     now = int(time.time())
@@ -825,10 +840,11 @@ def _activate_subscriber_record(
         sub = conn.execute("SELECT * FROM dfw_subscribers WHERE email = ?", (clean_em,)).fetchone()
 
     if is_new_activation and sub:
+        tier_tag = "dfw-magazine-membresia-vip-99" if plan_tag == "vip_99" else "dfw-magazine-suscriptor-anual-55"
         _sync_ghl_async(
             clean_em,
             sub["full_name"] or "",
-            ["sitio-doralfwmagazine", "dfw-magazine-suscriptor-anual-55", "pago-stripe-confirmado"],
+            ["sitio-doralfwmagazine", tier_tag, "pago-stripe-confirmado"],
         )
         if send_email and sub["setup_token"]:
             _send_welcome_email(clean_em, sub["full_name"] or "", sub["setup_token"])
@@ -975,6 +991,8 @@ async def dfw_admin_set_config(request: Request):
         "DFW_STRIPE_WEBHOOK_SECRET",
         "DFW_STRIPE_PRICE_ID",
         "DFW_STRIPE_PAYMENT_LINK",
+        "DFW_STRIPE_VIP_PRICE_ID",
+        "DFW_STRIPE_VIP_PAYMENT_LINK",
         "DFW_SMTP_PASSWORD",
         "GHL_IDOLJOSE_PRIVATE_TOKEN",
         "GHL_IDOLJOSE_LOCATION_ID",
@@ -1000,10 +1018,14 @@ async def dfw_admin_config_status(request: Request):
             "has_webhook_secret": bool(_cfg("DFW_STRIPE_WEBHOOK_SECRET")),
             "has_price_id": bool(_cfg("DFW_STRIPE_PRICE_ID")),
             "has_payment_link": bool(_cfg("DFW_STRIPE_PAYMENT_LINK")),
+            "has_vip_price_id": bool(_cfg("DFW_STRIPE_VIP_PRICE_ID")),
+            "has_vip_payment_link": bool(_cfg("DFW_STRIPE_VIP_PAYMENT_LINK")),
             "has_smtp_password": bool(_cfg("DFW_SMTP_PASSWORD")),
             "has_ghl_token": bool(_cfg("GHL_IDOLJOSE_PRIVATE_TOKEN")),
             "price_id": _cfg("DFW_STRIPE_PRICE_ID"),
             "payment_link": _cfg("DFW_STRIPE_PAYMENT_LINK"),
+            "vip_price_id": _cfg("DFW_STRIPE_VIP_PRICE_ID"),
+            "vip_payment_link": _cfg("DFW_STRIPE_VIP_PAYMENT_LINK"),
             "demo_free_slug": _demo_free_slug(),
         },
         request=request,
@@ -1270,36 +1292,41 @@ async def dfw_create_checkout(request: Request):
 
     sub = _auth_subscriber(request)
     email = _normalize_email(str(data.get("email") or (sub["email"] if sub else "") or ""))
+    plan = str(data.get("plan") or "digital").strip().lower()
+    is_vip = plan == "vip"
 
     sk = _cfg("DFW_STRIPE_SECRET_KEY")
-    price_id = _cfg("DFW_STRIPE_PRICE_ID")
-    payment_link = _cfg("DFW_STRIPE_PAYMENT_LINK")
+    has_valid_sk = sk.startswith(("sk_", "rk_"))
+    price_id = _cfg("DFW_STRIPE_VIP_PRICE_ID") if is_vip else _cfg("DFW_STRIPE_PRICE_ID")
+    payment_link = _cfg("DFW_STRIPE_VIP_PAYMENT_LINK") if is_vip else _cfg("DFW_STRIPE_PAYMENT_LINK")
+    plan_meta = "vip_99" if is_vip else "digital_55"
 
-    if sk and price_id:
+    if has_valid_sk and price_id:
         params: Dict[str, str] = {
             "mode": "subscription",
             "line_items[0][price]": price_id,
             "line_items[0][quantity]": "1",
             "allow_promotion_codes": "true",
             "success_url": "https://www.doralfwmagazine.com/login/?subscribed=1&session_id={CHECKOUT_SESSION_ID}",
-            "cancel_url": "https://www.doralfwmagazine.com/library/?checkout=canceled",
+            "cancel_url": "https://www.doralfwmagazine.com/?checkout=canceled",
             "metadata[source]": "doralfwmagazine",
-            "metadata[plan]": "annual_55",
+            "metadata[plan]": plan_meta,
             "subscription_data[metadata][source]": "doralfwmagazine",
+            "subscription_data[metadata][plan]": plan_meta,
         }
         if sub and sub["stripe_customer_id"]:
             params["customer"] = sub["stripe_customer_id"]
         elif email and "@" in email:
             params["customer_email"] = email
         sess = _stripe_request("POST", "/v1/checkout/sessions", params)
-        return _json({"ok": True, "url": sess.get("url"), "session_id": sess.get("id")}, request=request)
+        return _json({"ok": True, "url": sess.get("url"), "session_id": sess.get("id"), "plan": plan_meta}, request=request)
 
     if payment_link:
         url = payment_link
         if email and "@" in email:
             sep = "&" if "?" in url else "?"
             url = f"{url}{sep}prefilled_email={urllib.parse.quote(email)}"
-        return _json({"ok": True, "url": url, "mode": "payment_link"}, request=request)
+        return _json({"ok": True, "url": url, "mode": "payment_link", "plan": plan_meta}, request=request)
 
     return _json(
         {"ok": False, "error": "El enlace de Stripe aún está completando configuración."},
@@ -1329,6 +1356,10 @@ async def dfw_verify_session(request: Request):
     if not cust_email:
         return _json({"ok": False, "error": "No se encontró correo en la sesión de pago."}, status_code=400, request=request)
 
+    meta_plan = str(((sess.get("metadata") or {}).get("plan")) or "").strip()
+    amt = int(sess.get("amount_total") or 0)
+    plan_tag = "vip_99" if (meta_plan == "vip_99" or amt >= 9900) else "digital_55"
+
     sub = _activate_subscriber_record(
         email=cust_email,
         full_name=cust_name,
@@ -1336,6 +1367,7 @@ async def dfw_verify_session(request: Request):
         subscription_id=str(sub_id or ""),
         period_end=period_end,
         send_email=True,
+        plan_tag=plan_tag,
     )
     resp: Dict[str, Any] = {"ok": True, "paid": True, "subscriber": _serialize_sub(sub)}
     if sub["password_hash"]:
@@ -1401,6 +1433,9 @@ async def dfw_stripe_webhook(request: Request):
         if obj.get("payment_status") in {"paid", "no_payment_required"}:
             cust_email = ((obj.get("customer_details") or {}).get("email") or obj.get("customer_email") or "").strip()
             cust_name = ((obj.get("customer_details") or {}).get("name") or "").strip()
+            meta_plan = str(((obj.get("metadata") or {}).get("plan")) or "").strip()
+            amt = int(obj.get("amount_total") or 0)
+            plan_tag = "vip_99" if (meta_plan == "vip_99" or amt >= 9900) else "digital_55"
             if cust_email:
                 _activate_subscriber_record(
                     email=cust_email,
@@ -1409,6 +1444,7 @@ async def dfw_stripe_webhook(request: Request):
                     subscription_id=str(obj.get("subscription") or ""),
                     period_end=int(time.time()) + 366 * 24 * 3600,
                     send_email=True,
+                    plan_tag=plan_tag,
                 )
     elif etype == "invoice.paid":
         sub_id = str(obj.get("subscription") or "")
@@ -1539,10 +1575,76 @@ async def redirect_magazine_issue(num: str):
     return RedirectResponse(url="/#editions", status_code=302)
 
 
+@app.post("/api/dfw-magazine/print-waitlist")
+async def dfw_print_waitlist_submit(request: Request, background_tasks: BackgroundTasks):
+    try:
+        data = await request.json()
+        if not isinstance(data, dict):
+            data = {}
+    except Exception:
+        data = {}
+
+    ip = _client_ip(request)
+    if _rate_limited(ip, "dfw-print-waitlist", max_hits=10, window_sec=600):
+        return _json({"ok": False, "error": "Demasiados envíos. Intenta en unos minutos."}, status_code=429, request=request)
+
+    full_name = str(data.get("full_name") or "").strip()[:120]
+    email = _normalize_email(str(data.get("email") or ""))
+    phone = str(data.get("phone") or "").strip()[:40]
+    city = str(data.get("city") or "").strip()[:100]
+    is_vip = 1 if data.get("is_vip") else 0
+    notes = str(data.get("notes") or "").strip()[:1000]
+
+    if not full_name or not email or "@" not in email:
+        return _json({"ok": False, "error": "Ingresa tu nombre completo y un correo válido."}, status_code=400, request=request)
+
+    now = int(time.time())
+    with _db_conn() as conn:
+        cur = conn.execute(
+            """
+            INSERT INTO dfw_print_waitlist (full_name, email, phone, city, is_vip, notes, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            """,
+            (full_name, email, phone, city, is_vip, notes, now),
+        )
+        row_id = int(cur.lastrowid or 0)
+        conn.commit()
+
+    tags = ["sitio-doralfwmagazine", "form-dfw-revista-impresa-waitlist", "interes-revista-fisica-mensual"]
+    if is_vip:
+        tags.append("vip-30-off-interes")
+    _sync_ghl_async(email, full_name, tags)
+
+    desk_email = _cfg("DFW_SMTP_USER", "info@doralfwmagazine.com") or "info@doralfwmagazine.com"
+    subj = f"[DFW Print Waitlist] {full_name} ({'VIP 30% OFF' if is_vip else '$55/mes'})"
+    plain = (
+        f"Interesado en Revista Impresa Mensual ($55/mes + envío):\n"
+        f"Nombre: {full_name}\nEmail: {email}\nTeléfono: {phone or 'N/A'}\n"
+        f"Ciudad/Estado: {city or 'N/A'}\nVIP 30% OFF: {'Sí' if is_vip else 'No'}\nNotas: {notes or 'N/A'}\n"
+    )
+    html = (
+        f"<h3>Nuevo registro en Lista de Espera — Revista Impresa Mensual</h3>"
+        f"<p><strong>Nombre:</strong> {full_name}<br>"
+        f"<strong>Email:</strong> {email}<br>"
+        f"<strong>Teléfono / WhatsApp:</strong> {phone or 'N/A'}<br>"
+        f"<strong>Ciudad / Estado:</strong> {city or 'N/A'}<br>"
+        f"<strong>Aplica 30% OFF VIP:</strong> {'Sí' if is_vip else 'No'}<br>"
+        f"<strong>Notas:</strong> {notes or 'N/A'}</p>"
+    )
+    background_tasks.add_task(_send_dfw_email, desk_email, subj, plain, html)
+    return _json({"ok": True, "id": row_id}, request=request)
+
+
 @app.api_route("/cookies", methods=["GET", "HEAD"])
 @app.api_route("/cookies/", methods=["GET", "HEAD"])
 async def redirect_cookies_privacy():
     return RedirectResponse(url="/privacy/", status_code=302)
+
+
+@app.api_route("/purchase/physical", methods=["GET", "HEAD"])
+@app.api_route("/purchase/physical/", methods=["GET", "HEAD"])
+async def redirect_purchase_physical():
+    return RedirectResponse(url="/#print-magazine", status_code=302)
 
 
 @app.api_route("/{full_path:path}", methods=["GET", "HEAD"])

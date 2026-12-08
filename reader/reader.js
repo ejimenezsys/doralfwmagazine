@@ -18,10 +18,11 @@
       spreadBtn: "Spread",
       singleBtn: "Single",
       previewTag: "3-Page Free Preview",
-      pwBadge: "SUBSCRIBER EXCLUSIVE · $55 USD / YEAR",
+      pwBadge: "SUBSCRIBER EXCLUSIVE · $55 DIGITAL OR $99 VIP / YEAR",
       pwTitle: "Continue Reading This Edition",
-      pwSub: "You reached the end of the 3-page free preview. Unlock instant online access to all 13 editions (Ed. 5–15) plus upcoming issues for a full year.",
-      pwSubBtn: "Unlock All 13 Editions — $55 / Year →",
+      pwSub: "You reached the end of the 3-page free preview. Unlock instant online access to all 13 editions (Ed. 5–15) plus upcoming issues—or upgrade to Annual VIP for events, 1 print issue & 50% OFF editorial packages.",
+      pwVipBtn: "Join Annual VIP — $99 / Year →",
+      pwSubBtn: "Digital Pass Only — $55 / Year →",
       pwLoginBtn: "Already Subscribed? Sign In →",
       pwBackBtn: "← Back to Free Preview"
     },
@@ -36,10 +37,11 @@
       spreadBtn: "Doble Pág.",
       singleBtn: "1 Página",
       previewTag: "Vista Previa 3 Págs.",
-      pwBadge: "EXCLUSIVO SUSCRIPTORES · $55 USD / AÑO",
+      pwBadge: "EXCLUSIVO SUSCRIPTORES · $55 DIGITAL O $99 VIP / AÑO",
       pwTitle: "Continúa Leyendo Esta Edición",
-      pwSub: "Llegaste al límite de la vista previa gratuita (3 páginas). Desbloquea acceso online a las 13 ediciones completas (Ed. 5 a 15) y nuevas ediciones por todo un año.",
-      pwSubBtn: "Desbloquear las 13 Ediciones — $55 / Año →",
+      pwSub: "Llegaste al límite de la vista previa gratuita (3 páginas). Desbloquea acceso online a las 13 ediciones completas (Ed. 5 a 15)—o elige la Membresía VIP con eventos, 1 ejemplar impreso y 50% OFF editorial.",
+      pwVipBtn: "Activar Membresía VIP — $99 / Año →",
+      pwSubBtn: "Solo Pase Digital — $55 / Año →",
       pwLoginBtn: "¿Ya eres suscriptor? Iniciar Sesión →",
       pwBackBtn: "← Volver a la Vista Previa"
     }
@@ -260,6 +262,8 @@
     document.getElementById("pwTitle").textContent = t("pwTitle");
     document.getElementById("pwSub").textContent = t("pwSub");
     document.getElementById("pwSubBtn").textContent = t("pwSubBtn");
+    var pwVipEl = document.getElementById("pwVipBtn");
+    if (pwVipEl) pwVipEl.textContent = t("pwVipBtn");
     document.getElementById("pwLoginBtn").textContent = t("pwLoginBtn");
     document.getElementById("pwLoginBtn").href = "/login/?next=" + encodeURIComponent("/reader/?ed=" + st.slug);
     document.getElementById("pwBackBtn").textContent = t("pwBackBtn");
@@ -305,12 +309,13 @@
     }
   }
 
-  function startCheckout() {
+  function startCheckout(plan) {
+    var chosenPlan = plan === "vip" ? "vip" : "digital";
     var token = "";
     try { token = localStorage.getItem(TOKEN_KEY) || ""; } catch (e) {}
     var headers = { "Content-Type": "application/json" };
     if (token) headers["Authorization"] = "Bearer " + token;
-    fetch(API + "/checkout", { method: "POST", headers: headers, body: "{}" })
+    fetch(API + "/checkout", { method: "POST", headers: headers, body: JSON.stringify({ plan: chosenPlan }) })
       .then(function (r) { return r.json(); })
       .then(function (d) { if (d && d.url) window.location.href = d.url; })
       .catch(function () {});
@@ -354,8 +359,9 @@
 
     document.getElementById("prevBtn").addEventListener("click", prevPage);
     document.getElementById("nextBtn").addEventListener("click", nextPage);
-    document.getElementById("topSubBtn").addEventListener("click", startCheckout);
-    document.getElementById("pwSubBtn").addEventListener("click", startCheckout);
+    document.getElementById("topSubBtn").addEventListener("click", function () { startCheckout("digital"); });
+    document.getElementById("pwSubBtn").addEventListener("click", function () { startCheckout("digital"); });
+    document.getElementById("pwVipBtn")?.addEventListener("click", function () { startCheckout("vip"); });
     document.getElementById("pwBackBtn").addEventListener("click", function () { showPaywall(false); });
 
     document.getElementById("langBtn").addEventListener("click", function () {

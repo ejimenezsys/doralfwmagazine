@@ -24,10 +24,36 @@
         "Unlock unlimited interactive online reading of all 13 collector editions (Editions 5 through 15) plus every new edition published during your subscription year.",
       planTag: "ANNUAL MEMBERSHIP",
       pricePeriod: "USD / YEAR",
+      digitalTag: "DIGITAL ONLY",
+      digitalName: "Digital Annual Pass",
       perk1: "✓ Full HD online flipbook reading across all 13 digital issues (Ed. 5–15)",
-      perk2: "✓ Includes dual collector covers (Ed. 14 & Ed. 15) + new releases for 12 months",
-      perk3: "✓ Instant desktop spread view & mobile full-screen reader with your login",
+      perk2: "✓ Desktop double-page spread & mobile full-screen reader",
+      perk3: "✓ New digital releases during your 12-month subscription",
       perk4: "✓ Cancel renewal anytime via official Stripe Billing Portal",
+      subscribeDigitalBtn: "Subscribe Digital — $55 / Year →",
+      vipTag: "FULL VIP EXPERIENCE",
+      vipBadge: "BEST VALUE · VIP",
+      vipName: "Annual VIP Membership",
+      vipPerk1: "✓ VIP Event Access (12 Months): Guaranteed entry to official launches, red carpets & exclusive gatherings",
+      vipPerk2: "✓ 1 Print Collector Edition Included: Free physical copy of the issue active when you join",
+      vipPerk3: "✓ Full 1-Year Digital Subscription: Online interactive access to every edition on any device",
+      vipPerk4: "✓ Sociocultural & Industry Panels: Preferential invites to talks, press & business events",
+      vipPerk5: "✓ 50% OFF First Editorial Publication: 50% discount on your first feature spread or ad package within the year",
+      vipPerk6: "✓ 30% OFF Monthly Print Magazine: Preferential VIP pricing on home print delivery ($38.50/mo vs $55/mo)",
+      subscribeVipBtn: "Join Annual VIP — $99 / Year →",
+      printBadge: "MONTHLY PRINT SUBSCRIPTION · WAITLIST OPEN",
+      printTitle: "Monthly Print Magazine Delivery",
+      printPricePill: "$55 USD / Month + Shipping · 30% OFF for VIP Members",
+      printSub: "Want the physical collector magazine delivered every month? Join our priority print waitlist below. VIP Annual Members automatically qualify for 30% OFF ($38.50/mo + shipping).",
+      pwNamePh: "Full Name",
+      pwEmailPh: "Email Address",
+      pwPhonePh: "WhatsApp / Phone",
+      pwCityPh: "City / State / Country",
+      pwVipCheck: "I am joining / already have the $99 Annual VIP Membership (apply 30% OFF VIP rate)",
+      pwNotesPh: "Preferred starting issue or shipping notes (optional)",
+      pwSubmitBtn: "Reserve My Place on Print Waitlist →",
+      pwOkMsg: "✓ You're on the Print Magazine Waitlist! Our Doral team will contact you as soon as monthly shipping opens.",
+      pwErrMsg: "Could not save your registration. Please check your name and email.",
       emailPh: "Your email (optional)",
       subscribeBtn: "Subscribe Now — $55 / Year →",
       checkoutNote: "Secured by Stripe. Immediate vault activation upon payment confirmation.",
@@ -46,7 +72,7 @@
       readFull: "📖 Read Full Edition →",
       readDemoFree: "✨ Read Full Edition Free →",
       preview3Btn: "📖 Preview 3 Pages →",
-      subscribeShort: "🔒 Subscribe $55/yr to Unlock",
+      subscribeShort: "🔒 Unlock ($55 Digital / $99 VIP)",
       comingSoon: "Print Archive · Coming Soon",
       countPill: function (n) { return n + " Digital Editions · Interactive Reader"; },
       pagesUnit: "pages",
@@ -78,10 +104,36 @@
         "Desbloquea lectura online interactiva ilimitada de las 13 ediciones digitales (Ediciones 5 a 15) más las nuevas ediciones publicadas durante tu año de suscripción.",
       planTag: "MEMBRESÍA ANUAL",
       pricePeriod: "USD / AÑO",
+      digitalTag: "SOLO DIGITAL",
+      digitalName: "Pase Digital Anual",
       perk1: "✓ Lectura interactiva HD tipo revista de las 13 ediciones (Ed. 5 a 15)",
-      perk2: "✓ Incluye portadas dobles de colección (Ed. 14 y 15) + nuevas ediciones por 12 meses",
-      perk3: "✓ Doble página en escritorio y pantalla completa en celular con tu sesión",
+      perk2: "✓ Doble página en escritorio y pantalla completa en celular",
+      perk3: "✓ Nuevas ediciones digitales publicadas durante tus 12 meses",
       perk4: "✓ Cancela la renovación cuando quieras desde el portal de Stripe",
+      subscribeDigitalBtn: "Suscribirme Digital — $55 / Año →",
+      vipTag: "EXPERIENCIA VIP COMPLETA",
+      vipBadge: "RECOMENDADA · VIP",
+      vipName: "Membresía Anual VIP",
+      vipPerk1: "✓ Acceso VIP a Eventos (12 Meses): Entrada garantizada a lanzamientos oficiales, alfombras rojas y encuentros exclusivos",
+      vipPerk2: "✓ 1 Ejemplar Impreso de Colección: Recibes sin costo una revista física de la edición vigente al activar tu membresía",
+      vipPerk3: "✓ Suscripción Digital Completa (1 Año): Acceso interactivo online a todas las ediciones desde cualquier dispositivo",
+      vipPerk4: "✓ Actividades Socioculturales: Invitación preferencial a charlas, paneles de industria y ruedas de prensa",
+      vipPerk5: "✓ 50% OFF en Publicación Editorial: 50% de descuento en tu primer publirreportaje o pauta publicitaria dentro del año",
+      vipPerk6: "✓ 30% OFF en Revista Impresa Mensual: Tarifa preferencial VIP si decides recibir la edición física mensual ($38.50/mes)",
+      subscribeVipBtn: "Activar Membresía VIP — $99 / Año →",
+      printBadge: "REVISTA IMPRESA MENSUAL · REGISTRO DE INTERÉS",
+      printTitle: "Recibe la Revista Impresa Cada Mes",
+      printPricePill: "$55 USD / Mes + Envío · 30% OFF Miembros VIP",
+      printSub: "¿Te gustaría recibir la revista física mensualmente en tu dirección? Regístrate en la lista prioritaria. Los miembros VIP ($99/año) obtienen automáticamente 30% de descuento ($38.50/mes + envío).",
+      pwNamePh: "Nombre Completo",
+      pwEmailPh: "Correo Electrónico",
+      pwPhonePh: "WhatsApp / Teléfono",
+      pwCityPh: "Ciudad / Estado / País",
+      pwVipCheck: "Quiero / tengo Membresía Anual VIP de $99 (aplicar 30% de descuento VIP)",
+      pwNotesPh: "Edición de interés o comentarios de envío (opcional)",
+      pwSubmitBtn: "Registrar Interés en Revista Impresa →",
+      pwOkMsg: "✓ ¡Registro confirmado! Te anotamos en la lista prioritaria para envíos de revista impresa.",
+      pwErrMsg: "No se pudo guardar el registro. Verifica tu nombre y correo.",
       emailPh: "Tu correo electrónico (opcional)",
       subscribeBtn: "Suscribirme — $55 / Año →",
       checkoutNote: "Pago seguro procesado por Stripe. Activación inmediata al confirmar el pago.",
@@ -100,7 +152,7 @@
       readFull: "📖 Leer Edición Completa →",
       readDemoFree: "✨ Leer Edición Completa Gratis →",
       preview3Btn: "📖 Ver 3 Páginas Gratis →",
-      subscribeShort: "🔒 Suscríbete $55/año",
+      subscribeShort: "🔒 Desbloquear ($55 Digital / $99 VIP)",
       comingSoon: "Archivo Impreso · Próximamente",
       countPill: function (n) { return n + " Ediciones Digitales · Lector Protegido"; },
       pagesUnit: "páginas",
@@ -359,8 +411,9 @@
       });
   }
 
-  function startCheckout() {
-    var btn = document.getElementById("subscribeBtn");
+  function startCheckout(plan) {
+    var chosenPlan = plan === "vip" ? "vip" : "digital";
+    var btn = document.getElementById(chosenPlan === "vip" ? "subscribeVipBtn" : "subscribeDigitalBtn") || document.getElementById("subscribeBtn");
     var emailInput = document.getElementById("checkoutEmail");
     var emailVal = emailInput ? emailInput.value.trim() : "";
     var token = "";
@@ -374,7 +427,7 @@
     fetch(API + "/checkout", {
       method: "POST",
       headers: headers,
-      body: JSON.stringify({ email: emailVal })
+      body: JSON.stringify({ email: emailVal, plan: chosenPlan })
     })
       .then(function (r) { return r.json().then(function (d) { return { status: r.status, data: d }; }); })
       .then(function (res) {
@@ -417,7 +470,45 @@
       try { localStorage.setItem(LANG_KEY, state.lang); } catch (e) {}
       applyTexts();
     });
-    document.getElementById("subscribeBtn")?.addEventListener("click", startCheckout);
+    document.getElementById("subscribeBtn")?.addEventListener("click", function () { startCheckout("digital"); });
+    document.getElementById("subscribeDigitalBtn")?.addEventListener("click", function () { startCheckout("digital"); });
+    document.getElementById("subscribeVipBtn")?.addEventListener("click", function () { startCheckout("vip"); });
+    document.getElementById("printWaitlistForm")?.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var form = ev.target;
+      var msgEl = document.getElementById("printWaitlistMsg");
+      var btn = document.getElementById("pwSubmitBtn");
+      if (btn) btn.disabled = true;
+      fetch(API + "/print-waitlist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          full_name: (document.getElementById("pwName")?.value || "").trim(),
+          email: (document.getElementById("pwEmail")?.value || "").trim(),
+          phone: (document.getElementById("pwPhone")?.value || "").trim(),
+          city: (document.getElementById("pwCity")?.value || "").trim(),
+          is_vip: Boolean(document.getElementById("pwIsVip")?.checked),
+          notes: (document.getElementById("pwNotes")?.value || "").trim()
+        })
+      })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          if (msgEl) {
+            msgEl.className = "dfw-toast" + (res.ok ? "" : " error");
+            msgEl.textContent = res.ok ? t("pwOkMsg") : ((res.d && res.d.error) || t("pwErrMsg"));
+            msgEl.classList.remove("hidden");
+          }
+          if (res.ok) form.reset();
+        })
+        .catch(function () {
+          if (msgEl) {
+            msgEl.className = "dfw-toast error";
+            msgEl.textContent = t("pwErrMsg");
+            msgEl.classList.remove("hidden");
+          }
+        })
+        .finally(function () { if (btn) btn.disabled = false; });
+    });
     document.getElementById("portalBtn")?.addEventListener("click", openBillingPortal);
     document.getElementById("logoutBtn")?.addEventListener("click", function () {
       try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
