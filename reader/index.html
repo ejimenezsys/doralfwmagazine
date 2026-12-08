@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <title>Digital Editorial Reader | Doral Fashion Week Magazine</title>
+  <link rel="stylesheet" href="/reader/reader.css?v=20261208" />
+</head>
+<body class="ui-visible">
+  <!-- Auto-hiding Top Studio Bar -->
+  <header class="rdr-topbar" id="topbar">
+    <div class="rdr-top-left">
+      <a href="/library/" class="rdr-back-btn" id="backVaultBtn">← Vault</a>
+      <a href="/" class="rdr-logo-link" title="Doral Fashion Week Magazine">
+        <img src="/logo/doralfashionweekmagazinelogo.png" alt="Doral Fashion Week Magazine" class="rdr-logo" />
+      </a>
+      <div class="rdr-title-wrap">
+        <span class="rdr-title" id="editionTitle">Loading Edition...</span>
+        <span class="rdr-demo-pill hidden" id="demoBadge">✨ FULL REVIEW EDITION</span>
+      </div>
+    </div>
+    <div class="rdr-top-right">
+      <button type="button" id="soundBtn" class="rdr-icon-btn" title="Page Turn Sound">🔊</button>
+      <button type="button" id="langBtn" class="rdr-pill-btn">ES</button>
+      <button type="button" id="topSubBtn" class="rdr-gold-pill hidden">Subscribe $55/yr</button>
+      <span id="memberPill" class="rdr-member-pill hidden">✓ Member</span>
+    </div>
+  </header>
+
+  <!-- Main Reader Viewport -->
+  <main class="rdr-stage" id="stage">
+    <button type="button" class="rdr-nav-arrow left" id="prevBtn" aria-label="Previous page">‹</button>
+    <button type="button" class="rdr-nav-arrow right" id="nextBtn" aria-label="Next page">›</button>
+
+    <div class="rdr-zoom-frame" id="zoomFrame">
+      <div class="rdr-book" id="bookContainer">
+        <!-- Single Cover / Mobile View -->
+        <div class="rdr-sheet single hidden" id="singleSheet">
+          <img id="singleImg" alt="Magazine Page" draggable="false" />
+          <div class="rdr-sheet-loader hidden" id="singleLoader"></div>
+        </div>
+
+        <!-- Double-Page Spread (Desktop interior) -->
+        <div class="rdr-spread hidden" id="spreadContainer">
+          <div class="rdr-sheet left-page" id="leftSheet">
+            <img id="leftImg" alt="Left Page" draggable="false" />
+            <div class="rdr-gutter-left"></div>
+            <div class="rdr-sheet-loader hidden" id="leftLoader"></div>
+          </div>
+          <div class="rdr-sheet right-page" id="rightSheet">
+            <img id="rightImg" alt="Right Page" draggable="false" />
+            <div class="rdr-gutter-right"></div>
+            <div class="rdr-sheet-loader hidden" id="rightLoader"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Luxury Paywall Overlay (Page 4+ on locked editions) -->
+    <div class="rdr-paywall hidden" id="paywallOverlay" role="dialog" aria-modal="true">
+      <div class="rdr-paywall-card">
+        <p class="rdr-pw-badge" id="pwBadge">SUBSCRIBER EXCLUSIVE · $55 USD / YEAR</p>
+        <h2 class="rdr-pw-title" id="pwTitle">Continue Reading This Edition</h2>
+        <p class="rdr-pw-sub" id="pwSub">
+          You have reached the end of the 3-page free preview. Unlock instant online access to all 13 editions (Ed. 5–15) plus upcoming issues for a full year.
+        </p>
+        <div class="rdr-pw-actions">
+          <button type="button" id="pwSubBtn" class="rdr-gold-btn">Unlock All 13 Editions — $55 / Year →</button>
+          <a href="/login/" id="pwLoginBtn" class="rdr-outline-btn">Already Subscribed? Sign In →</a>
+          <button type="button" id="pwBackBtn" class="rdr-ghost-btn">← Back to Free Preview</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Thumbnail Drawer -->
+  <aside class="rdr-thumbs-drawer hidden" id="thumbsDrawer">
+    <div class="rdr-thumbs-head">
+      <span id="thumbsHeading">Edition Pages</span>
+      <button type="button" id="closeThumbsBtn" class="rdr-icon-btn">✕</button>
+    </div>
+    <div class="rdr-thumbs-grid" id="thumbsGrid"></div>
+  </aside>
+
+  <!-- Auto-hiding Bottom Studio Toolbar -->
+  <footer class="rdr-bottombar" id="bottombar">
+    <div class="rdr-scrub-wrap" id="scrubBar" title="Jump to page">
+      <div class="rdr-scrub-fill" id="scrubFill"></div>
+    </div>
+    <div class="rdr-bottom-inner">
+      <div class="rdr-bottom-left">
+        <span class="rdr-counter" id="pageCounter">1 / —</span>
+        <span class="rdr-preview-tag hidden" id="previewTag">3-Page Free Preview</span>
+      </div>
+      <div class="rdr-bottom-right">
+        <button type="button" id="zoomOutBtn" class="rdr-icon-btn" title="Zoom Out">−</button>
+        <input type="range" id="zoomSlider" class="rdr-zoom-slider" min="100" max="240" step="10" value="100" aria-label="Zoom" />
+        <button type="button" id="zoomInBtn" class="rdr-icon-btn" title="Zoom In">+</button>
+        <button type="button" id="thumbsBtn" class="rdr-tool-btn">Pages</button>
+        <button type="button" id="modeBtn" class="rdr-tool-btn">Single</button>
+        <button type="button" id="fsBtn" class="rdr-icon-btn" title="Fullscreen">⛶</button>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="/reader/reader.js?v=20261208"></script>
+</body>
+</html>

@@ -116,16 +116,16 @@
         langBtn: "ESPAÑOL · ES",
         eyebrow: "ANNUAL DIGITAL PASS · $55/YR",
         loginTitle: "Subscriber Sign In",
-        loginSub: "Enter your email and password to download your Doral Fashion Week Magazine PDF editions.",
+        loginSub: "Enter your email and password to read all 13 Doral Fashion Week Magazine editions online.",
         setupTitle: "Activate Your Vault Access",
-        setupSub: "Your subscription is confirmed! Create a password below to unlock all 13 magazine PDF downloads.",
+        setupSub: "Your subscription is confirmed! Create a password below to unlock interactive online reading for all 13 editions.",
         forgotTitle: "Reset or Activate Password",
         forgotSub: "Enter your subscriber email and we will send you an activation link.",
         emailLbl: "Email Address",
         passLbl: "Password",
         newPassLbl: "Create Password (min. 6 chars)",
         loginBtn: "Sign In & Open Vault →",
-        setupBtn: "Activate Account & Download →",
+        setupBtn: "Activate Account & Read →",
         forgotBtn: "Send Activation Link →",
         forgotLink: "Forgot / Set password?",
         backLogin: "← Back to Sign In",
@@ -139,16 +139,16 @@
         langBtn: "ENGLISH · EN",
         eyebrow: "PASE DIGITAL ANUAL · $55/AÑO",
         loginTitle: "Acceso de Suscriptores",
-        loginSub: "Ingresa tu correo y contraseña para descargar todas tus ediciones PDF de Doral Fashion Week Magazine.",
+        loginSub: "Ingresa tu correo y contraseña para leer online las 13 ediciones de Doral Fashion Week Magazine.",
         setupTitle: "Activa Tu Acceso a la Bóveda",
-        setupSub: "¡Tu suscripción está confirmada! Crea tu contraseña abajo para desbloquear las 13 revistas en PDF.",
+        setupSub: "¡Tu suscripción está confirmada! Crea tu contraseña abajo para desbloquear la lectura interactiva de las 13 ediciones.",
         forgotTitle: "Restablecer o Activar Contraseña",
         forgotSub: "Ingresa el correo de tu suscripción y te enviaremos un enlace de activación.",
         emailLbl: "Correo Electrónico",
         passLbl: "Contraseña",
         newPassLbl: "Crea tu Contraseña (mín. 6 caracteres)",
         loginBtn: "Entrar y Abrir Bóveda →",
-        setupBtn: "Activar Cuenta y Descargar →",
+        setupBtn: "Activar Cuenta y Leer →",
         forgotBtn: "Enviar Enlace de Activación →",
         forgotLink: "¿Olvidaste / Crear contraseña?",
         backLogin: "← Volver a Iniciar Sesión",
@@ -162,6 +162,8 @@
     var mode = "login";
     var setupTokenVal = "";
     var stripeSessionId = "";
+    var rawNext = new URLSearchParams(window.location.search).get("next") || "";
+    var nextDest = (rawNext.startsWith("/") && !rawNext.startsWith("//")) ? rawNext : "/library/";
 
     function t(k) { return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || ""; }
     function showMsg(txt, err) {
@@ -231,7 +233,7 @@
         .then(function (res) {
           if (res.ok && res.d && res.d.token) {
             try { localStorage.setItem(TOKEN_KEY, res.d.token); } catch (e) {}
-            window.location.href = "/library/";
+            window.location.href = nextDest;
           } else {
             showMsg((res.d && res.d.error) || "Invalid credentials.", true);
           }
@@ -258,7 +260,7 @@
         .then(function (res) {
           if (res.ok && res.d && res.d.token) {
             try { localStorage.setItem(TOKEN_KEY, res.d.token); } catch (e) {}
-            window.location.href = "/library/";
+            window.location.href = nextDest;
           } else {
             showMsg((res.d && res.d.error) || "Could not activate account.", true);
           }

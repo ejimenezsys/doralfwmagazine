@@ -19,8 +19,10 @@ from email.utils import formataddr, formatdate, make_msgid
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+import fitz
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, JSONResponse, Response
+from PIL import Image
 
 APP_DIR = Path(__file__).resolve().parent.parent
 
@@ -29,21 +31,34 @@ def _resolve_data_dir() -> str:
     cand = os.environ.get("DFW_DATA_DIR", "/data")
     try:
         os.makedirs(os.path.join(cand, "vault"), exist_ok=True)
+        os.makedirs(os.path.join(cand, "pages"), exist_ok=True)
         return cand
     except OSError:
         fallback = "/tmp/dfw_data"
         os.makedirs(os.path.join(fallback, "vault"), exist_ok=True)
+        os.makedirs(os.path.join(fallback, "pages"), exist_ok=True)
         return fallback
 
 
 DATA_DIR = _resolve_data_dir()
 VAULT_DIR = os.path.join(DATA_DIR, "vault")
+PAGES_DIR = os.path.join(DATA_DIR, "pages")
 DB_PATH = os.path.join(DATA_DIR, "dfw_magazine.db")
 
 _MAX_CHUNK_BYTES = 5 * 1024 * 1024
 _SESSION_TTL_SEC = 30 * 24 * 3600
 _DOWNLOAD_TICKET_TTL_SEC = 120
+_READ_TOKEN_TTL_SEC = 90
 _SETUP_TOKEN_TTL_SEC = 24 * 3600
+_PREVIEW_PAGES = 3
+
+_RENDER_LOCKS_GUARD = threading.Lock()
+_RENDER_LOCKS: Dict[str, threading.Lock] = {}
+_QUALITY_CFG: Dict[str, tuple] = {
+    "thumb": (240, 72),
+    "view": (1100, 82),
+    "hd": (1900, 85),
+}
 
 _RATE_LOCK = threading.Lock()
 _RATE_BUCKETS: Dict[str, List[float]] = {}
@@ -279,7 +294,97 @@ DFW_EDITIONS: List[Dict[str, Any]] = [
         "available": False,
     },
 ]
+_EDITION_BY_SLUG: Dict[str, Dict[str, Any]] = {item["slug"]: item for item in DFW_EDITIONS}
 _DOWNLOADABLE_SLUGS = {item["slug"] for item in DFW_EDITIONS if item["available"]}
+
+
+def _demo_free_slug() -> str:
+    if "DFW_DEMO_FREE_SLUG" in os.environ:
+        return (os.environ.get("DFW_DEMO_FREE_SLUG") or "").strip()
+    with _db_conn() as conn:
+        row = conn.execute("SELECT value FROM dfw_settings WHERE key = 'DFW_DEMO_FREE_SLUG'").fetchone()
+        if row is not None:
+            return str(row["value"] or "").strip()
+    return "ed15-luiseth"
+
+
+def _render_lock(key: str) -> threading.Lock:
+    with _RENDER_LOCKS_GUARD:
+        lk = _RENDER_LOCKS.get(key)
+        if lk is None:
+            lk = threading.Lock()
+            _RENDER_LOCKS[key] = lk
+        return lk
+
+
+def _edition_meta(slug: str) -> Dict[str, Any]:
+    pdf_path = _pdf_path(slug)
+    if not os.path.isfile(pdf_path):
+        raise HTTPException(status_code=404, detail="Edition not available in vault")
+    slug_dir = os.path.join(PAGES_DIR, slug)
+    os.makedirs(slug_dir, exist_ok=True)
+    meta_path = os.path.join(slug_dir, "meta.json")
+    if os.path.isfile(meta_path):
+        try:
+            with open(meta_path, "r", encoding="utf-8") as fh:
+                cached = json.load(fh)
+            if int(cached.get("page_count") or 0) > 0:
+                return cached
+        except Exception:
+            pass
+    with _render_lock(f"meta:{slug}"):
+        if os.path.isfile(meta_path):
+            try:
+                with open(meta_path, "r", encoding="utf-8") as fh:
+                    cached = json.load(fh)
+                if int(cached.get("page_count") or 0) > 0:
+                    return cached
+            except Exception:
+                pass
+        doc = fitz.open(pdf_path)
+        try:
+            p0 = doc.load_page(0)
+            aspect = round(float(p0.rect.width) / max(float(p0.rect.height), 1.0), 4)
+            meta = {"page_count": len(doc), "aspect_ratio": aspect}
+        finally:
+            doc.close()
+        tmp_path = f"{meta_path}.tmp.{threading.get_ident()}"
+        with open(tmp_path, "w", encoding="utf-8") as fh:
+            json.dump(meta, fh)
+        os.replace(tmp_path, meta_path)
+        return meta
+
+
+def _ensure_rendered_page(slug: str, page_num: int, quality: str) -> str:
+    if quality not in _QUALITY_CFG:
+        raise HTTPException(status_code=400, detail="Invalid page quality")
+    meta = _edition_meta(slug)
+    page_count = int(meta["page_count"])
+    if page_num < 1 or page_num > page_count:
+        raise HTTPException(status_code=404, detail="Page out of range")
+    q_dir = os.path.join(PAGES_DIR, slug, quality)
+    os.makedirs(q_dir, exist_ok=True)
+    out_path = os.path.join(q_dir, f"p{page_num:04d}.webp")
+    if os.path.isfile(out_path) and os.path.getsize(out_path) > 128:
+        return out_path
+
+    target_w, webp_q = _QUALITY_CFG[quality]
+    pdf_path = _pdf_path(slug)
+    with _render_lock(f"{slug}:{quality}:{page_num}"):
+        if os.path.isfile(out_path) and os.path.getsize(out_path) > 128:
+            return out_path
+        doc = fitz.open(pdf_path)
+        try:
+            page = doc.load_page(page_num - 1)
+            zoom = float(target_w) / max(float(page.rect.width), 1.0)
+            pix = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom), alpha=False)
+            img = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
+        finally:
+            doc.close()
+        tmp_path = f"{out_path}.tmp.{threading.get_ident()}.webp"
+        img.save(tmp_path, "WEBP", quality=webp_q, method=4)
+        os.replace(tmp_path, out_path)
+        return out_path
 
 
 def _db_conn() -> sqlite3.Connection:
@@ -737,9 +842,12 @@ async def dfw_magazine_options(request: Request, rest: str = ""):
 
 @app.get("/api/dfw-magazine/catalog")
 async def dfw_magazine_catalog(request: Request):
+    demo_slug = _demo_free_slug()
     items = []
     for item in DFW_EDITIONS:
         copy = dict(item)
+        copy["is_demo_free"] = bool(demo_slug and item["slug"] == demo_slug)
+        copy["preview_pages"] = _PREVIEW_PAGES if item["available"] else 0
         if item["available"]:
             fpath = os.path.join(VAULT_DIR, f"{item['slug']}.pdf")
             copy["uploaded"] = os.path.isfile(fpath) and os.path.getsize(fpath) > 1024
@@ -753,6 +861,7 @@ async def dfw_magazine_catalog(request: Request):
         {
             "ok": True,
             "plan": {"price_usd": 55, "interval": "year", "currency": "usd"},
+            "demo_free_slug": demo_slug,
             "total_downloadable": len(_DOWNLOADABLE_SLUGS),
             "uploaded_count": uploaded_count,
             "editions": items,
@@ -869,12 +978,15 @@ async def dfw_admin_set_config(request: Request):
         "DFW_SMTP_PASSWORD",
         "GHL_IDOLJOSE_PRIVATE_TOKEN",
         "GHL_IDOLJOSE_LOCATION_ID",
+        "DFW_DEMO_FREE_SLUG",
     }
     updated = []
     for k in allowed_keys:
-        if k in data and isinstance(data[k], str) and data[k].strip():
-            _set_cfg(k, data[k].strip())
-            updated.append(k)
+        if k in data and isinstance(data[k], str):
+            val = data[k].strip()
+            if k == "DFW_DEMO_FREE_SLUG" or val:
+                _set_cfg(k, val)
+                updated.append(k)
     return _json({"ok": True, "updated": updated}, request=request)
 
 
@@ -892,6 +1004,7 @@ async def dfw_admin_config_status(request: Request):
             "has_ghl_token": bool(_cfg("GHL_IDOLJOSE_PRIVATE_TOKEN")),
             "price_id": _cfg("DFW_STRIPE_PRICE_ID"),
             "payment_link": _cfg("DFW_STRIPE_PAYMENT_LINK"),
+            "demo_free_slug": _demo_free_slug(),
         },
         request=request,
     )
@@ -1038,78 +1151,112 @@ async def dfw_auth_me(request: Request):
 
 @app.post("/api/dfw-magazine/download-ticket/{slug}")
 async def dfw_download_ticket(slug: str, request: Request):
-    sub = _auth_subscriber(request)
-    if not sub:
-        return _json({"ok": False, "error": "Inicia sesión para descargar."}, status_code=401, request=request)
-    if not _is_sub_active(sub):
-        return _json({"ok": False, "error": "Requiere suscripción anual activa ($55/año)."}, status_code=403, request=request)
-    fpath = _pdf_path(slug)
-    if not os.path.isfile(fpath):
-        return _json({"ok": False, "error": "Edición aún no disponible en la bóveda."}, status_code=404, request=request)
-
-    cutoff = int(time.time()) - 3600
-    with _db_conn() as conn:
-        row = conn.execute(
-            "SELECT COUNT(*) AS cnt FROM dfw_download_logs WHERE subscriber_id = ? AND created_at >= ?",
-            (sub["id"], cutoff),
-        ).fetchone()
-    if row and int(row["cnt"] or 0) >= 30:
-        return _json({"ok": False, "error": "Límite temporal de descargas alcanzado. Intenta en 1 hora."}, status_code=429, request=request)
-
-    ticket = _sign_token(
-        {
-            "purpose": "download",
-            "sub_id": sub["id"],
-            "slug": slug,
-            "exp": int(time.time()) + _DOWNLOAD_TICKET_TTL_SEC,
-        }
-    )
-    dl_url = f"/api/dfw-magazine/download/{slug}?ticket={urllib.parse.quote(ticket)}"
     return _json(
         {
-            "ok": True,
-            "ticket": ticket,
-            "download_url": dl_url,
-            "filename": f"DoralFW-Magazine-{slug}.pdf",
-            "size_bytes": os.path.getsize(fpath),
+            "ok": False,
+            "error": "Descarga de PDF deshabilitada. Las ediciones están disponibles únicamente en el lector editorial interactivo.",
         },
+        status_code=403,
         request=request,
     )
 
 
 @app.get("/api/dfw-magazine/download/{slug}")
 async def dfw_download_pdf(slug: str, request: Request, ticket: Optional[str] = Query(None)):
-    if not ticket:
-        return _json({"ok": False, "error": "Ticket de descarga requerido."}, status_code=401, request=request)
-    payload = _verify_token(ticket, "download")
+    return _json(
+        {
+            "ok": False,
+            "error": "Descarga de PDF deshabilitada. Las ediciones están disponibles únicamente en el lector editorial interactivo.",
+        },
+        status_code=403,
+        request=request,
+    )
+
+
+@app.get("/api/dfw-magazine/reader/{slug}/meta")
+async def dfw_reader_meta(slug: str, request: Request):
+    edition = _EDITION_BY_SLUG.get(slug)
+    if not edition or slug not in _DOWNLOADABLE_SLUGS:
+        return _json({"ok": False, "error": "Edición no encontrada."}, status_code=404, request=request)
+    meta = _edition_meta(slug)
+    page_count = int(meta["page_count"])
+
+    sub = _auth_subscriber(request)
+    is_subscribed = _is_sub_active(sub)
+    demo_slug = _demo_free_slug()
+    is_demo_free = bool(demo_slug and slug == demo_slug)
+    unlocked_pages = page_count if (is_subscribed or is_demo_free) else min(_PREVIEW_PAGES, page_count)
+
+    read_token = _sign_token(
+        {
+            "purpose": "read",
+            "slug": slug,
+            "max_page": unlocked_pages,
+            "sub_id": int(sub["id"]) if is_subscribed else 0,
+            "exp": int(time.time()) + _READ_TOKEN_TTL_SEC,
+        }
+    )
+    ed_copy = dict(edition)
+    ed_copy["is_demo_free"] = is_demo_free
+    ed_copy["preview_pages"] = _PREVIEW_PAGES
+    return _json(
+        {
+            "ok": True,
+            "slug": slug,
+            "edition": ed_copy,
+            "page_count": page_count,
+            "aspect_ratio": meta["aspect_ratio"],
+            "is_subscribed": is_subscribed,
+            "is_demo_free": is_demo_free,
+            "preview_pages": _PREVIEW_PAGES,
+            "unlocked_pages": unlocked_pages,
+            "read_token": read_token,
+            "expires_in": _READ_TOKEN_TTL_SEC,
+        },
+        request=request,
+    )
+
+
+@app.get("/api/dfw-magazine/reader/{slug}/page/{page_num}")
+async def dfw_reader_page(
+    slug: str,
+    page_num: int,
+    request: Request,
+    q: str = Query("view"),
+    rt: str = Query(""),
+):
+    if slug not in _DOWNLOADABLE_SLUGS:
+        return _json({"ok": False, "error": "Edition not found"}, status_code=404, request=request)
+    if q not in _QUALITY_CFG:
+        return _json({"ok": False, "error": "Invalid quality"}, status_code=400, request=request)
+    payload = _verify_token(rt, "read")
     if not payload or payload.get("slug") != slug:
-        return _json({"ok": False, "error": "Ticket inválido o expirado."}, status_code=401, request=request)
-    with _db_conn() as conn:
-        sub = conn.execute("SELECT * FROM dfw_subscribers WHERE id = ?", (int(payload.get("sub_id") or 0),)).fetchone()
-    if not _is_sub_active(sub):
-        return _json({"ok": False, "error": "Suscripción inactiva o vencida."}, status_code=403, request=request)
-    fpath = _pdf_path(slug)
-    if not os.path.isfile(fpath):
-        return _json({"ok": False, "error": "Archivo PDF no encontrado."}, status_code=404, request=request)
-
-    with _db_conn() as conn:
-        conn.execute(
-            "INSERT INTO dfw_download_logs (subscriber_id, edition_slug, ip, created_at) VALUES (?, ?, ?, ?)",
-            (sub["id"], slug, _client_ip(request), int(time.time())),
+        return _json({"ok": False, "error": "Read token expired or invalid"}, status_code=401, request=request)
+    meta = _edition_meta(slug)
+    if page_num < 1 or page_num > int(meta["page_count"]):
+        return _json({"ok": False, "error": "Page out of range"}, status_code=404, request=request)
+    if page_num > int(payload.get("max_page") or 0):
+        return _json(
+            {"ok": False, "error": "Subscription required to read beyond preview pages."},
+            status_code=403,
+            request=request,
         )
-        conn.commit()
+    sub_id = int(payload.get("sub_id") or 0)
+    if sub_id > 0:
+        with _db_conn() as conn:
+            sub = conn.execute("SELECT * FROM dfw_subscribers WHERE id = ?", (sub_id,)).fetchone()
+        if not _is_sub_active(sub):
+            return _json({"ok": False, "error": "Subscription inactive"}, status_code=403, request=request)
 
+    out_path = _ensure_rendered_page(slug, page_num, q)
     headers = {
-        "Cache-Control": "private, no-store",
+        "Cache-Control": "private, max-age=300",
+        "Content-Disposition": "inline",
+        "X-Robots-Tag": "noindex, nofollow",
         "X-Content-Type-Options": "nosniff",
         **_cors_headers(request),
     }
-    return FileResponse(
-        path=fpath,
-        media_type="application/pdf",
-        filename=f"DoralFW-Magazine-{slug}.pdf",
-        headers=headers,
-    )
+    return FileResponse(path=out_path, media_type="image/webp", headers=headers)
 
 
 @app.post("/api/dfw-magazine/checkout")
@@ -1318,7 +1465,7 @@ async def dfw_stripe_webhook(request: Request):
     return {"received": True, "type": etype}
 
 
-@app.get("/{full_path:path}")
+@app.api_route("/{full_path:path}", methods=["GET", "HEAD"])
 async def serve_static(full_path: str):
     rel = urllib.parse.unquote(full_path or "").lstrip("/")
     if not rel:

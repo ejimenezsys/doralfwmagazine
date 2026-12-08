@@ -13,43 +13,45 @@
       navBilling: "Manage Subscription",
       navLogout: "Sign Out",
       langBtn: "ESPAÑOL · ES",
-      heroBadge: "OFFICIAL COLLECTOR SUBSCRIPTION · FULL PDF ARCHIVE",
+      heroBadge: "OFFICIAL COLLECTOR SUBSCRIPTION · INTERACTIVE DIGITAL ARCHIVE",
       heroTitle: 'Doral Fashion Week Magazine<br /><span>Annual Digital Pass</span>',
       heroSub:
-        "Unlock instant authenticated downloads of every digital edition (Editions 5 through 15) plus all new editions published during your subscription year—straight to your computer or device.",
+        "Unlock unlimited interactive online reading of all 13 collector editions (Editions 5 through 15) plus every new edition published during your subscription year.",
       planTag: "ANNUAL MEMBERSHIP",
       pricePeriod: "USD / YEAR",
-      perk1: "✓ Full high-resolution PDF download of all 13 digital issues (Ed. 5–15)",
+      perk1: "✓ Full HD online flipbook reading across all 13 digital issues (Ed. 5–15)",
       perk2: "✓ Includes dual collector covers (Ed. 14 & Ed. 15) + new releases for 12 months",
-      perk3: "✓ Private subscriber login & instant download directly to your computer",
+      perk3: "✓ Instant desktop spread view & mobile full-screen reader with your login",
       perk4: "✓ Cancel renewal anytime via official Stripe Billing Portal",
       emailPh: "Your email (optional)",
       subscribeBtn: "Subscribe Now — $55 / Year →",
       checkoutNote: "Secured by Stripe. Immediate vault activation upon payment confirmation.",
-      alreadyLink: "Already subscribed? Sign in to download →",
+      alreadyLink: "Already subscribed? Sign in to read →",
       catEyebrow: "COMPLETE DIGITAL COLLECTION",
       catTitle: "Published Editions Archive",
       loadingText: "Loading official editions catalog...",
       footerTerms: "Terms",
       footerPrivacy: "Privacy",
       footerLogin: "Subscriber Login",
-      badgeSubscribers: "Subscribers Only",
+      badgeSubscribers: "3-Page Preview",
+      badgeDemoFree: "✨ FREE FULL EDITION",
       badgeUnlocked: "Unlocked",
-      downloadPdf: "Download Full PDF →",
-      preparing: "Preparing Download...",
-      subscribeUnlock: "🔒 Subscribe $55/yr to Download",
+      readFull: "📖 Read Full Edition →",
+      readDemoFree: "✨ Read Full Edition Free →",
+      preview3Btn: "📖 Preview 3 Pages →",
+      subscribeShort: "🔒 Subscribe $55/yr to Unlock",
       comingSoon: "Print Archive · Coming Soon",
-      countPill: function (n) { return n + " Digital PDFs · Protected Access"; },
+      countPill: function (n) { return n + " Digital Editions · Interactive Reader"; },
       pagesUnit: "pages",
       memberActive: function (em, dt) {
-        return "✓ <strong>Active Annual Pass</strong> for <strong>" + em + "</strong>" + (dt ? " · Valid through " + dt : "") + ". All downloadable PDFs are unlocked below.";
+        return "✓ <strong>Active Annual Pass</strong> for <strong>" + em + "</strong>" + (dt ? " · Valid through " + dt : "") + ". All 13 editions are unlocked for full online reading below.";
       },
       memberInactive: function (em) {
-        return "Signed in as <strong>" + em + "</strong>, without an active Annual Pass yet. Subscribe ($55/year) below to unlock all PDF downloads.";
+        return "Signed in as <strong>" + em + "</strong>, without an active Annual Pass yet. Subscribe ($55/year) below to unlock all editions.";
       },
       checkoutStarting: "Opening secure Stripe checkout...",
       checkoutErr: "Unable to open Stripe checkout right now. Please try again in a moment.",
-      dlStarted: "Download started! Check your browser's Downloads folder."
+      dlStarted: "Opening digital reader..."
     },
     es: {
       navHome: "Inicio",
@@ -58,43 +60,45 @@
       navBilling: "Gestionar Suscripción",
       navLogout: "Cerrar Sesión",
       langBtn: "ENGLISH · EN",
-      heroBadge: "SUSCRIPCIÓN OFICIAL DE COLECCIÓN · ARCHIVO PDF COMPLETO",
+      heroBadge: "SUSCRIPCIÓN OFICIAL DE COLECCIÓN · LECTOR DIGITAL INTERACTIVO",
       heroTitle: 'Doral Fashion Week Magazine<br /><span>Pase Digital Anual</span>',
       heroSub:
-        "Desbloquea descargas instantáneas autenticadas de todas las ediciones digitales (Ediciones 5 a 15) más las nuevas ediciones publicadas durante tu año de suscripción, directo a tu computadora.",
+        "Desbloquea lectura online interactiva ilimitada de las 13 ediciones digitales (Ediciones 5 a 15) más las nuevas ediciones publicadas durante tu año de suscripción.",
       planTag: "MEMBRESÍA ANUAL",
       pricePeriod: "USD / AÑO",
-      perk1: "✓ Descarga en PDF completo de las 13 ediciones digitales (Ed. 5 a 15)",
+      perk1: "✓ Lectura interactiva HD tipo revista de las 13 ediciones (Ed. 5 a 15)",
       perk2: "✓ Incluye portadas dobles de colección (Ed. 14 y 15) + nuevas ediciones por 12 meses",
-      perk3: "✓ Acceso privado con usuario/contraseña y descarga directa a tu computadora",
+      perk3: "✓ Doble página en escritorio y pantalla completa en celular con tu sesión",
       perk4: "✓ Cancela la renovación cuando quieras desde el portal de Stripe",
       emailPh: "Tu correo electrónico (opcional)",
       subscribeBtn: "Suscribirme — $55 / Año →",
       checkoutNote: "Pago seguro procesado por Stripe. Activación inmediata al confirmar el pago.",
-      alreadyLink: "¿Ya tienes suscripción? Inicia sesión para descargar →",
+      alreadyLink: "¿Ya tienes suscripción? Inicia sesión para leer →",
       catEyebrow: "COLECCIÓN DIGITAL COMPLETA",
       catTitle: "Archivo de Ediciones Publicadas",
       loadingText: "Cargando catálogo oficial de ediciones...",
       footerTerms: "Términos",
       footerPrivacy: "Privacidad",
       footerLogin: "Acceso Suscriptores",
-      badgeSubscribers: "Solo Suscriptores",
+      badgeSubscribers: "Vista Previa 3 Págs.",
+      badgeDemoFree: "✨ EDICIÓN COMPLETA GRATIS",
       badgeUnlocked: "Desbloqueada",
-      downloadPdf: "Descargar PDF Completo →",
-      preparing: "Preparando Descarga...",
-      subscribeUnlock: "🔒 Suscríbete $55/año para Descargar",
+      readFull: "📖 Leer Edición Completa →",
+      readDemoFree: "✨ Leer Edición Completa Gratis →",
+      preview3Btn: "📖 Ver 3 Páginas Gratis →",
+      subscribeShort: "🔒 Suscríbete $55/año",
       comingSoon: "Archivo Impreso · Próximamente",
-      countPill: function (n) { return n + " Revistas PDF · Acceso Protegido"; },
+      countPill: function (n) { return n + " Ediciones Digitales · Lector Protegido"; },
       pagesUnit: "páginas",
       memberActive: function (em, dt) {
-        return "✓ <strong>Pase Anual Activo</strong> para <strong>" + em + "</strong>" + (dt ? " · Vigente hasta " + dt : "") + ". Todas las revistas PDF están desbloqueadas abajo.";
+        return "✓ <strong>Pase Anual Activo</strong> para <strong>" + em + "</strong>" + (dt ? " · Vigente hasta " + dt : "") + ". Todas las ediciones están desbloqueadas para lectura online abajo.";
       },
       memberInactive: function (em) {
-        return "Sesión iniciada como <strong>" + em + "</strong>, aún sin Pase Anual activo. Suscríbete ($55/año) abajo para desbloquear todas las descargas.";
+        return "Sesión iniciada como <strong>" + em + "</strong>, aún sin Pase Anual activo. Suscríbete ($55/año) abajo para desbloquear todas las ediciones.";
       },
       checkoutStarting: "Abriendo checkout seguro de Stripe...",
       checkoutErr: "No se pudo abrir el checkout de Stripe aún. Intenta nuevamente en unos segundos.",
-      dlStarted: "¡Descarga iniciada! Revisa la carpeta de Descargas de tu navegador."
+      dlStarted: "Abriendo lector digital..."
     }
   };
 
@@ -229,9 +233,16 @@
 
       if (ed.available) {
         var lockBadge = document.createElement("span");
-        lockBadge.className = "dfw-lock-badge" + (isActive ? " unlocked" : "");
-        lockBadge.textContent = isActive ? t("badgeUnlocked") : t("badgeSubscribers");
+        var isFree = Boolean(ed.is_demo_free);
+        lockBadge.className = "dfw-lock-badge" + ((isActive || isFree) ? " unlocked" : "");
+        lockBadge.textContent = isActive ? t("badgeUnlocked") : (isFree ? t("badgeDemoFree") : t("badgeSubscribers"));
         coverWrap.appendChild(lockBadge);
+      }
+      if (ed.available && ed.uploaded) {
+        coverWrap.style.cursor = "pointer";
+        coverWrap.addEventListener("click", function () {
+          window.location.href = "/reader/?ed=" + encodeURIComponent(ed.slug);
+        });
       }
       card.appendChild(coverWrap);
 
@@ -252,8 +263,8 @@
       meta.className = "dfw-card-meta";
       if (ed.available) {
         meta.innerHTML =
-          "<span>" + (ed.pages ? ed.pages + " " + t("pagesUnit") : "PDF") + "</span>" +
-          "<span>" + (ed.size_mb ? ed.size_mb + " MB" : "HD PDF") + "</span>";
+          "<span>" + (ed.pages ? ed.pages + " " + t("pagesUnit") : "DIGITAL") + "</span>" +
+          "<span>HD READER</span>";
       } else {
         meta.innerHTML = "<span>ARCHIVE</span><span>PRINT</span>";
       }
@@ -265,21 +276,32 @@
         btn.className = "dfw-dl-btn archive";
         btn.textContent = t("comingSoon");
         btn.disabled = true;
-      } else if (isActive) {
+        body.appendChild(btn);
+      } else if (isActive || ed.is_demo_free) {
         btn.className = "dfw-dl-btn unlocked";
-        btn.textContent = t("downloadPdf");
+        btn.textContent = isActive ? t("readFull") : t("readDemoFree");
         btn.addEventListener("click", function () {
-          startProtectedDownload(ed.slug, btn);
+          window.location.href = "/reader/?ed=" + encodeURIComponent(ed.slug);
         });
+        body.appendChild(btn);
       } else {
-        btn.className = "dfw-dl-btn";
-        btn.textContent = t("subscribeUnlock");
+        btn.className = "dfw-dl-btn unlocked";
+        btn.textContent = t("preview3Btn");
         btn.addEventListener("click", function () {
+          window.location.href = "/reader/?ed=" + encodeURIComponent(ed.slug);
+        });
+        body.appendChild(btn);
+
+        var subSmall = document.createElement("button");
+        subSmall.type = "button";
+        subSmall.className = "dfw-dl-btn";
+        subSmall.textContent = t("subscribeShort");
+        subSmall.addEventListener("click", function () {
           var cardEl = document.getElementById("pricingCard");
           if (cardEl) cardEl.scrollIntoView({ behavior: "smooth", block: "center" });
         });
+        body.appendChild(subSmall);
       }
-      body.appendChild(btn);
       card.appendChild(body);
       grid.appendChild(card);
     });
