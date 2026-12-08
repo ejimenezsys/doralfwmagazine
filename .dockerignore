@@ -1,0 +1,10 @@
+.git
+.gitignore
+.DS_Store
+__pycache__
+server/__pycache__
+revistas/*.pdf
+revistas/**/*.pdf
+.env
+*.db
+*.sqlite

@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var API = "https://agenciaprosperia.com/api/dfw-magazine";
+  var API = "/api/dfw-magazine";
   var TOKEN_KEY = "dfw_mag_token";
   var LANG_KEY = "dfw_lang";
 
