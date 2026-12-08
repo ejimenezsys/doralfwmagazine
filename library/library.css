@@ -1,0 +1,418 @@
+:root {
+  --bg: #08080a;
+  --surface: #111115;
+  --surface-2: #17171d;
+  --border: rgba(212, 175, 55, 0.24);
+  --border-soft: rgba(255, 255, 255, 0.1);
+  --gold: #d4af37;
+  --gold-bright: #f2d479;
+  --text: #f5f2eb;
+  --muted: #a69f92;
+  --green: #10b981;
+  --danger: #f43f5e;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at top center, rgba(212,175,55,0.08), transparent 55%), var(--bg);
+  color: var(--text);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.hidden { display: none !important; }
+
+.dfw-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(8, 8, 10, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-soft);
+}
+.dfw-topbar-inner {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.dfw-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--text);
+}
+.dfw-logo { height: 34px; width: auto; object-fit: contain; filter: brightness(1.05); }
+.dfw-brand-sub {
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border-left: 1px solid var(--border);
+  padding-left: 12px;
+}
+.dfw-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.dfw-nav-link {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 8px 10px;
+  transition: color .2s;
+}
+.dfw-nav-link:hover { color: var(--text); }
+.dfw-pill-btn, .dfw-outline-btn, .dfw-ghost-btn {
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all .2s;
+}
+.dfw-pill-btn {
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid var(--gold);
+  color: var(--gold-bright);
+}
+.dfw-pill-btn:hover { background: var(--gold); color: #08080a; }
+.dfw-outline-btn {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.28);
+  color: var(--text);
+}
+.dfw-outline-btn:hover { border-color: var(--gold); color: var(--gold-bright); }
+.dfw-ghost-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted);
+}
+.dfw-ghost-btn:hover { color: var(--danger); }
+
+.dfw-main { max-width: 1260px; margin: 0 auto; padding: 48px 24px 80px; }
+.dfw-hero { text-align: center; margin-bottom: 56px; }
+.dfw-hero-badge {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  border: 1px solid var(--border);
+  background: rgba(212,175,55,0.08);
+  padding: 7px 18px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+.dfw-hero-title {
+  margin: 0 0 16px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: clamp(2.1rem, 4.6vw, 3.8rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+.dfw-hero-title span { color: var(--gold-bright); font-style: italic; }
+.dfw-hero-sub {
+  max-width: 720px;
+  margin: 0 auto 30px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.dfw-member-banner {
+  max-width: 900px;
+  margin: 0 auto 24px;
+  padding: 16px 24px;
+  border-radius: 14px;
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.12);
+  color: #a7f3d0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.dfw-member-banner.inactive {
+  border-color: var(--border);
+  background: rgba(212, 175, 55, 0.1);
+  color: var(--gold-bright);
+}
+
+.dfw-pricing-card {
+  max-width: 960px;
+  margin: 0 auto;
+  text-align: left;
+  background: linear-gradient(145deg, #131319, #0c0c10);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 32px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+}
+@media (max-width: 820px) { .dfw-pricing-card { grid-template-columns: 1fr; padding: 24px; } }
+.dfw-plan-tag {
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.dfw-price-row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 18px; }
+.dfw-price {
+  font-family: Georgia, serif;
+  font-size: 3.4rem;
+  font-weight: 700;
+  color: #fff;
+}
+.dfw-period {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.dfw-perks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  color: #dedad0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.dfw-pricing-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(255,255,255,0.025);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 22px;
+}
+.dfw-input {
+  width: 100%;
+  padding: 13px 15px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: #0a0a0d;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+}
+.dfw-input:focus { border-color: var(--gold); }
+.dfw-gold-btn {
+  width: 100%;
+  padding: 15px 20px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  color: #08080a;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform .15s, filter .2s;
+}
+.dfw-gold-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.dfw-gold-btn:disabled { opacity: 0.55; cursor: wait; }
+.dfw-checkout-note { margin: 0; font-size: 12px; color: var(--muted); text-align: center; }
+.dfw-already-link {
+  text-align: center;
+  font-size: 12px;
+  color: var(--gold-bright);
+  text-decoration: none;
+  letter-spacing: 0.06em;
+}
+.dfw-already-link:hover { text-decoration: underline; }
+
+.dfw-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border-soft);
+  padding-bottom: 18px;
+  margin-bottom: 28px;
+}
+.dfw-eyebrow {
+  margin: 0 0 6px;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.dfw-h2 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+}
+.dfw-status-pill {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  color: var(--muted);
+}
+
+.dfw-toast {
+  margin-bottom: 20px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: rgba(212,175,55,0.12);
+  border: 1px solid var(--gold);
+  color: var(--gold-bright);
+  font-size: 14px;
+}
+.dfw-toast.error {
+  background: rgba(244,63,94,0.12);
+  border-color: var(--danger);
+  color: #fecdd3;
+}
+
+.dfw-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+.dfw-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform .2s, border-color .2s;
+}
+.dfw-card:hover { transform: translateY(-3px); border-color: var(--border); }
+.dfw-cover-wrap {
+  position: relative;
+  aspect-ratio: 640 / 869;
+  background: #0c0c10;
+  overflow: hidden;
+}
+.dfw-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.dfw-badge-top {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: rgba(8, 8, 10, 0.86);
+  border: 1px solid var(--border);
+  color: var(--gold-bright);
+}
+.dfw-lock-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: rgba(8, 8, 10, 0.86);
+  border: 1px solid rgba(255,255,255,0.22);
+  color: #e5e0d6;
+}
+.dfw-lock-badge.unlocked {
+  border-color: rgba(16, 185, 129, 0.6);
+  color: #6ee7b7;
+}
+.dfw-card-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.dfw-card-title { margin: 0; font-size: 16px; font-weight: 700; color: #fff; line-height: 1.3; }
+.dfw-card-sub { margin: 0; font-size: 13px; color: var(--muted); }
+.dfw-card-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.dfw-dl-btn {
+  margin-top: 10px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--gold);
+  background: rgba(212, 175, 55, 0.14);
+  color: var(--gold-bright);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all .2s;
+}
+.dfw-dl-btn:hover { background: var(--gold); color: #08080a; }
+.dfw-dl-btn.unlocked {
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  color: #08080a;
+}
+.dfw-dl-btn.archive {
+  border-color: rgba(255,255,255,0.14);
+  background: transparent;
+  color: var(--muted);
+  cursor: default;
+}
+.dfw-dl-btn:disabled { opacity: 0.65; cursor: wait; }
+
+.dfw-footer {
+  border-top: 1px solid var(--border-soft);
+  padding: 24px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.dfw-footer-inner {
+  max-width: 1260px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.dfw-footer-links { display: flex; gap: 18px; }
+.dfw-footer-links a { color: var(--muted); text-decoration: none; }
+.dfw-footer-links a:hover { color: var(--gold-bright); }

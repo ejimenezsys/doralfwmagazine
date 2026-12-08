@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Digital Magazine Vault | $55/yr Pass | Doral Fashion Week Magazine</title>
+  <meta name="description" content="Subscribe for $55 USD/year to unlock authenticated downloads of Doral Fashion Week Magazine PDF editions (Archive Editions 5–15 and upcoming issues)." />
+  <link rel="stylesheet" href="/library/library.css?v=20261207" />
+</head>
+<body>
+  <header class="dfw-topbar">
+    <div class="dfw-topbar-inner">
+      <a class="dfw-brand" href="/">
+        <img src="/logo/doralfashionweekmagazinelogo.png" alt="Doral Fashion Week Magazine" class="dfw-logo" />
+        <span class="dfw-brand-sub">DIGITAL VAULT</span>
+      </a>
+      <nav class="dfw-nav">
+        <a href="/" class="dfw-nav-link" data-i18n="navHome">Home</a>
+        <a href="/magazine/" class="dfw-nav-link" data-i18n="navEditions">Editions</a>
+        <button type="button" id="langToggleBtn" class="dfw-pill-btn">ESPAÑOL · ES</button>
+        <a href="/login/" id="loginNavBtn" class="dfw-outline-btn" data-i18n="navLogin">Member Login</a>
+        <button type="button" id="portalBtn" class="dfw-outline-btn hidden" data-i18n="navBilling">Manage Subscription</button>
+        <button type="button" id="logoutBtn" class="dfw-ghost-btn hidden" data-i18n="navLogout">Sign Out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="dfw-main">
+    <section class="dfw-hero">
+      <div class="dfw-hero-badge" data-i18n="heroBadge">OFFICIAL COLLECTOR SUBSCRIPTION · FULL PDF ARCHIVE</div>
+      <h1 class="dfw-hero-title" data-i18n="heroTitle">Doral Fashion Week Magazine<br /><span>Annual Digital Pass</span></h1>
+      <p class="dfw-hero-sub" data-i18n="heroSub">
+        Unlock instant authenticated downloads of every digital edition (Editions 5 through 15) plus all new editions published during your subscription year—straight to your computer or device.
+      </p>
+
+      <div id="memberBanner" class="dfw-member-banner hidden"></div>
+
+      <div class="dfw-pricing-card" id="pricingCard">
+        <div class="dfw-pricing-left">
+          <div class="dfw-plan-tag" data-i18n="planTag">ANNUAL MEMBERSHIP</div>
+          <div class="dfw-price-row">
+            <span class="dfw-price">$55</span>
+            <span class="dfw-period" data-i18n="pricePeriod">USD / YEAR</span>
+          </div>
+          <ul class="dfw-perks">
+            <li data-i18n="perk1">✓ Full high-resolution PDF download of all 13 digital issues (Ed. 5–15)</li>
+            <li data-i18n="perk2">✓ Includes dual collector covers (Ed. 14 &amp; Ed. 15) + new releases for 12 months</li>
+            <li data-i18n="perk3">✓ Private subscriber login &amp; instant download directly to your computer</li>
+            <li data-i18n="perk4">✓ Cancel renewal anytime via official Stripe Billing Portal</li>
+          </ul>
+        </div>
+        <div class="dfw-pricing-right">
+          <input type="email" id="checkoutEmail" class="dfw-input" placeholder="Your email (optional)" data-i18n-ph="emailPh" />
+          <button type="button" id="subscribeBtn" class="dfw-gold-btn" data-i18n="subscribeBtn">
+            Subscribe Now — $55 / Year →
+          </button>
+          <p class="dfw-checkout-note" data-i18n="checkoutNote">
+            Secured by Stripe. Immediate vault activation upon payment confirmation.
+          </p>
+          <a href="/login/" class="dfw-already-link" id="alreadyMemberLink" data-i18n="alreadyLink">
+            Already subscribed? Sign in to download →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="dfw-catalog-section">
+      <div class="dfw-section-head">
+        <div>
+          <p class="dfw-eyebrow" data-i18n="catEyebrow">COMPLETE DIGITAL COLLECTION</p>
+          <h2 class="dfw-h2" data-i18n="catTitle">Published Editions Archive</h2>
+        </div>
+        <div class="dfw-status-pill" id="vaultCountPill">13 Digital PDFs · Protected Access</div>
+      </div>
+
+      <div id="statusToast" class="dfw-toast hidden" role="status"></div>
+      <div id="editionsGrid" class="dfw-grid">
+        <div class="dfw-loading" data-i18n="loadingText">Loading official editions catalog...</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dfw-footer">
+    <div class="dfw-footer-inner">
+      <span>© 2026 Doral Fashion Week Magazine · Doral, Florida</span>
+      <div class="dfw-footer-links">
+        <a href="/terms/" data-i18n="footerTerms">Terms</a>
+        <a href="/privacy/" data-i18n="footerPrivacy">Privacy</a>
+        <a href="/login/" data-i18n="footerLogin">Subscriber Login</a>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="/library/library.js?v=20261207"></script>
+</body>
+</html>
